@@ -5,7 +5,8 @@ import { PRODUCTS, type Product } from "@/lib/marketplace";
 import Filters, { chipsFor, EMPTY, type FilterState } from "./Filters";
 import ProductCard from "./ProductCard";
 import { useMarket } from "./store";
-import { Close, FilterIcon, GridIcon, ListIcon, SmallX } from "./icons";
+import { Close, FilterIcon, GridIcon, ListIcon, Search, SmallX } from "./icons";
+import EmptyState from "./EmptyState";
 import useScrollLock from "./useScrollLock";
 
 const PAGE = 48;
@@ -178,12 +179,24 @@ export default function MaterialsLibrary() {
         )}
 
         {results.length === 0 ? (
-          <div className="mk-empty">
-            <p>No materials match these filters.</p>
-            <button className="mk-btn mk-btn--beige" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })}>
-              Clear all filters
-            </button>
-          </div>
+          <EmptyState
+            icon={<Search size={28} />}
+            title={f.q ? `No materials match “${f.q}”` : "No materials match these filters"}
+            actions={
+              <>
+                {chips.length > 1 && (
+                  <button className="mk-btn mk-btn--beige" onClick={() => setF(chips[chips.length - 1].clear(f))}>
+                    Remove “{chips[chips.length - 1].label}”
+                  </button>
+                )}
+                <button className="mk-btn mk-btn--primary" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })}>
+                  Clear all filters
+                </button>
+              </>
+            }
+          >
+            Try fewer filters, a wider price or quantity range, or a different search term.
+          </EmptyState>
         ) : (
           <div className={view === "card" ? "mk-grid" : "mk-rows"}>
             {results.slice(0, limit).map((p) => (

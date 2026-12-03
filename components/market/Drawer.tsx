@@ -1,15 +1,33 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PRODUCTS, formatGBP, formatPrice, type Product } from "@/lib/marketplace";
 import { CONTACT } from "@/lib/content";
 import { useMarket, type Line, type Project } from "./store";
-import { Close } from "./icons";
+import { Boards, Cart, Close, Heart, PlusCircle } from "./icons";
+import EmptyState from "./EmptyState";
 import QtyStepper from "./QtyStepper";
 import Thumb from "./Thumb";
 import useScrollLock from "./useScrollLock";
 
 const byId = (id: string) => PRODUCTS.find((p) => p.id === id);
+
+function BrowseButton({ label = "Browse materials", primary = true }: { label?: string; primary?: boolean }) {
+  const { setPanel, openProject } = useMarket();
+  return (
+    <Link
+      href="/marketplace/"
+      className={`mk-btn ${primary ? "mk-btn--primary" : "mk-btn--beige"}`}
+      onClick={() => {
+        openProject(null);
+        setPanel(null);
+      }}
+    >
+      {label}
+    </Link>
+  );
+}
 
 function totals(lines: Line[]) {
   let total = 0;
@@ -71,12 +89,14 @@ function Summary({ lines, children }: { lines: Line[]; children: React.ReactNode
   const t = totals(lines);
   return (
     <footer className="mk-drawer__foot">
-      <p>
-        <span>
-          Estimated total <small>({t.kg.toLocaleString("en-GB")} kg)</small>
-        </span>
-        <strong>{formatGBP(t.total)}</strong>
-      </p>
+      {lines.length > 0 && (
+        <p>
+          <span>
+            Estimated total <small>({t.kg.toLocaleString("en-GB")} kg)</small>
+          </span>
+          <strong>{formatGBP(t.total)}</strong>
+        </p>
+      )}
       {t.enquire > 0 && (
         <p className="mk-drawer__note">
           Plus {t.enquire} “enquire within” item{t.enquire > 1 ? "s" : ""}, priced by the vendor.
@@ -107,7 +127,9 @@ function ProjectList() {
         </button>
       </form>
       {projects.length === 0 ? (
-        <p className="mk-drawer__empty">Use the + button on any material to save it to a project. Each project keeps its own quantities, so you can buy a whole project in one go.</p>
+        <EmptyState icon={<Boards size={28} />} title="No projects yet" actions={<BrowseButton primary={false} />}>
+          Projects work like boards. Name one above, or tap + on any material to start one. Each project keeps its own quantities, so you can buy it all in one go.
+        </EmptyState>
       ) : (
         <ul className="mk-projects">
           {projects.map((pr) => {
@@ -156,7 +178,9 @@ function ProjectDetail({ project: pr }: { project: Project }) {
         </label>
       </div>
       {lines.length === 0 ? (
-        <p className="mk-drawer__empty">This project is empty. Use the + button on any material to add it here.</p>
+        <EmptyState icon={<PlusCircle size={28} />} title="Nothing in this project yet" actions={<BrowseButton />}>
+          Tap + on any material and choose “{pr.name}” to add it here.
+        </EmptyState>
       ) : (
         <ul className="mk-drawer__list">
           {lines.map((l) => (
@@ -165,32 +189,36 @@ function ProjectDetail({ project: pr }: { project: Project }) {
         </ul>
       )}
       <Summary lines={lines}>
-        <div className="mk-drawer__actions">
-          <button
-            className="mk-btn mk-btn--primary"
-            disabled={lines.length === 0 || priced.length < lines.length}
-            title={priced.length < lines.length ? "Some items are priced on enquiry" : undefined}
-            onClick={() => {
-              addLinesToCart(priced);
-              setPanel("cart");
-            }}
-          >
-            Buy all · add to cart
-          </button>
-          <a className={`mk-btn mk-btn--beige${lines.length ? "" : " is-disabled"}`} href={lines.length ? procurementHref(`Procurement request: ${pr.name}`, lines) : undefined}>
-            Request quote
-          </a>
-        </div>
-        {priced.length > 0 && priced.length < lines.length && (
-          <button
-            className="mk-link mk-drawer__priced"
-            onClick={() => {
-              addLinesToCart(priced);
-              setPanel("cart");
-            }}
-          >
-            {`Add ${priced.length} priced item${priced.length > 1 ? "s" : ""} to cart`}
-          </button>
+        {lines.length > 0 && (
+          <>
+            <div className="mk-drawer__actions">
+              <button
+                className="mk-btn mk-btn--primary"
+                disabled={lines.length === 0 || priced.length < lines.length}
+                title={priced.length < lines.length ? "Some items are priced on enquiry" : undefined}
+                onClick={() => {
+                  addLinesToCart(priced);
+                  setPanel("cart");
+                }}
+              >
+                Buy all · add to cart
+              </button>
+              <a className={`mk-btn mk-btn--beige${lines.length ? "" : " is-disabled"}`} href={lines.length ? procurementHref(`Procurement request: ${pr.name}`, lines) : undefined}>
+                Request quote
+              </a>
+            </div>
+            {priced.length > 0 && priced.length < lines.length && (
+              <button
+                className="mk-link mk-drawer__priced"
+                onClick={() => {
+                  addLinesToCart(priced);
+                  setPanel("cart");
+                }}
+              >
+                {`Add ${priced.length} priced item${priced.length > 1 ? "s" : ""} to cart`}
+              </button>
+            )}
+          </>
         )}
         {confirm ? (
           <p className="mk-drawer__note">
@@ -253,7 +281,9 @@ export default function Drawer() {
 
           {panel === "wishlist" &&
             (wished.length === 0 ? (
-              <p className="mk-drawer__empty">Tap the heart on any material to save it here.</p>
+              <EmptyState icon={<Heart size={28} />} title="Your wish list is empty" actions={<BrowseButton />}>
+                Tap the heart on any material to keep it here for later.
+              </EmptyState>
             ) : (
               <ul className="mk-drawer__list">
                 {wished.map((p) => (
@@ -284,7 +314,22 @@ export default function Drawer() {
 
           {panel === "cart" &&
             (cartLines.length === 0 ? (
-              <p className="mk-drawer__empty">Your cart is empty.</p>
+              <EmptyState
+                icon={<Cart size={28} />}
+                title="Your cart is empty"
+                actions={
+                  <>
+                    <BrowseButton />
+                    {wishlist.length > 0 && (
+                      <button className="mk-btn mk-btn--beige" onClick={() => setPanel("wishlist")}>
+                        View wish list ({wishlist.length})
+                      </button>
+                    )}
+                  </>
+                }
+              >
+                Add materials from the library at the quantity you need, then request procurement in one go.
+              </EmptyState>
             ) : (
               <ul className="mk-drawer__list">
                 {cartLines.map((l) => (

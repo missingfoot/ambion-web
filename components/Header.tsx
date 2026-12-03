@@ -42,14 +42,14 @@ export default function Header({ variant = "dark" }: Props) {
     setDdOpen(false);
   };
 
-  const logo = variant === "light" ? "/img/logo-circularsource.svg" : "/img/logo-circularsource-white.svg";
+  const logo = variant === "light" ? "/img/logo-ambion.svg" : "/img/logo-white.svg";
 
   return (
     <header className={`site-header site-header--${variant}${menuOpen ? " is-open" : ""}`}>
       <div className="container site-header__inner">
         <Link href="/" className="site-header__logo" onClick={close} aria-label="AMBIO-N CircularSource home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logo} alt="AMBIO-N CircularSource" width={307} height={42} />
+          <img src={logo} alt="AMBIO-N" width={209} height={42} />
         </Link>
 
         <button

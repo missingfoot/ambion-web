@@ -2246,3 +2246,102 @@ textarea {
   width: 38px;
   height: 38px;
 }
+
+/* Header logo: AMBIO-N mark only, a touch bigger */
+.site-header__logo img,
+.site-header__logo img[src] {
+  width: auto !important;
+  height: 46px;
+}
+@media (max-width: 1080px) {
+  .site-header__logo img {
+    height: 40px;
+  }
+}
+
+/* Press logos: sliding marquee */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+.marquee__track li {
+  flex: none;
+  padding: 0 40px;
+}
+.marquee__track img,
+.logo-grid img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: calc(var(--h) * 1px);
+  object-fit: contain;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    gap: 24px 0;
+  }
+  .marquee__track li[aria-hidden] {
+    display: none;
+  }
+}
+
+/* Vendor logos: even grid of tiles */
+.logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 42px;
+}
+.logo-grid li {
+  display: grid;
+  place-items: center;
+  flex: 0 0 calc((100% - 3 * 12px) / 4);
+  aspect-ratio: 5 / 2;
+  padding: 16px 20px;
+  border: 1px solid #ececec;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.logo-grid img {
+  max-width: 100%;
+  height: calc(var(--h) * 1.3px);
+}
+@media (max-width: 820px) {
+  .logo-grid {
+    gap: 10px;
+  }
+  .logo-grid li {
+    flex-basis: calc((100% - 10px) / 2);
+    aspect-ratio: 3 / 2;
+    padding: 12px;
+  }
+  .logo-grid img {
+    height: calc(var(--h) * 1px);
+  }
+  .marquee__track li {
+    padding: 0 28px;
+  }
+  .marquee__track img {
+    height: calc(var(--h) * 1px);
+  }
+}

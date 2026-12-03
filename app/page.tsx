@@ -21,6 +21,10 @@ import {
 
 /* eslint-disable @next/next/no-img-element */
 
+// Optical sizing: give every logo roughly the same visual area, so wide wordmarks
+// and compact marks read at a similar size. Solid filled blocks look heavier, so shrink them a bit.
+const optical = (w: number, h: number, area: number, solid?: boolean) => Math.round(Math.sqrt(area / (w / h)) * (solid ? 0.82 : 1));
+
 const AUDIENCE_ICONS = {
   brands: (
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
@@ -103,13 +107,17 @@ export default function Home() {
         {/* ── Press logos ──────────────────────────────────── */}
         <section className="logo-strip" aria-label="As featured in">
           <div className="container">
-            <ul className="logo-row logo-row--press">
-              {PRESS_LOGOS.map((l) => (
-                <li key={l.name}>
-                  <img src={l.src} alt={l.name} width={l.w} height={l.h} style={{ height: l.h }} loading="lazy" />
-                </li>
-              ))}
-            </ul>
+            <div className="marquee">
+              <ul className="marquee__track">
+                {[0, 1].flatMap((copy) =>
+                  PRESS_LOGOS.map((l) => (
+                    <li key={`${copy}-${l.name}`} aria-hidden={copy === 1 || undefined}>
+                      <img src={l.src} alt={copy === 0 ? l.name : ""} width={l.w} height={l.h} style={{ ["--h" as string]: optical(l.w, l.h, 5200) }} loading="lazy" />
+                    </li>
+                  )),
+                )}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -250,10 +258,10 @@ export default function Home() {
             <h2 className="eyebrow eyebrow--center" id="vendors-title">
               We work with mills &amp; vendors who supply
             </h2>
-            <ul className="logo-row logo-row--vendors">
+            <ul className="logo-grid">
               {VENDOR_LOGOS.map((l) => (
                 <li key={l.name}>
-                  <img src={l.src} alt={l.name} width={l.w} height={l.h} style={{ height: l.h }} loading="lazy" />
+                  <img src={l.src} alt={l.name} width={l.w} height={l.h} style={{ ["--h" as string]: optical(l.w, l.h, 4200, l.solid) }} loading="lazy" />
                 </li>
               ))}
             </ul>

@@ -2348,3 +2348,15 @@
     box-shadow: 0 0 0 100vmax rgba(9, 52, 44, 0.45) !important;
   }
 }
+
+/* Project "Buy all": greyed out when some items are enquiry-only */
+.mk-drawer__actions .mk-btn:disabled {
+  background: #e4e4e4;
+  color: #9a9a9a;
+  cursor: not-allowed;
+  opacity: 1;
+}
+.mk-drawer__priced {
+  justify-self: start;
+  font-size: 15px;
+}

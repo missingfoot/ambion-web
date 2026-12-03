@@ -165,22 +165,33 @@ function ProjectDetail({ project: pr }: { project: Project }) {
         </ul>
       )}
       <Summary lines={lines}>
-        <div className={`mk-drawer__actions${priced.length === 0 ? " mk-drawer__actions--single" : ""}`}>
-          {priced.length > 0 && (
-            <button
-              className="mk-btn mk-btn--primary"
-              onClick={() => {
-                addLinesToCart(priced);
-                setPanel("cart");
-              }}
-            >
-              {priced.length === lines.length ? "Buy all · add to cart" : "Add priced items to cart"}
-            </button>
-          )}
+        <div className="mk-drawer__actions">
+          <button
+            className="mk-btn mk-btn--primary"
+            disabled={lines.length === 0 || priced.length < lines.length}
+            title={priced.length < lines.length ? "Some items are priced on enquiry" : undefined}
+            onClick={() => {
+              addLinesToCart(priced);
+              setPanel("cart");
+            }}
+          >
+            Buy all · add to cart
+          </button>
           <a className={`mk-btn mk-btn--beige${lines.length ? "" : " is-disabled"}`} href={lines.length ? procurementHref(`Procurement request: ${pr.name}`, lines) : undefined}>
             Request quote
           </a>
         </div>
+        {priced.length > 0 && priced.length < lines.length && (
+          <button
+            className="mk-link mk-drawer__priced"
+            onClick={() => {
+              addLinesToCart(priced);
+              setPanel("cart");
+            }}
+          >
+            {`Add ${priced.length} priced item${priced.length > 1 ? "s" : ""} to cart`}
+          </button>
+        )}
         {confirm ? (
           <p className="mk-drawer__note">
             Delete “{pr.name}”?{" "}

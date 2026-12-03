@@ -21,6 +21,27 @@ import {
 
 /* eslint-disable @next/next/no-img-element */
 
+const AUDIENCE_ICONS = {
+  brands: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M5 8h14l-1 12H6L5 8z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M9 10V6.5a3 3 0 016 0V10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ),
+  makers: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M3 20V10l5 3V10l5 3V10l5 3V4h3v16H3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M7 17h2M12 17h2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  ),
+  recyclers: (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <path d="M20 12a8 8 0 01-13.7 5.6M4 12a8 8 0 0113.7-5.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M18 3v4h-4M6 21v-4h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+};
+
 export default function Home() {
   const featured = POSTS.filter((p) =>
     ["new-business-models", "valuing-our-clothes", "circular-economy-white-paper"].includes(p.slug),
@@ -260,18 +281,32 @@ export default function Home() {
               </div>
             </div>
             <div className="vision__audiences">
-              <p className="eyebrow eyebrow--sage">Whom is AMBIO-N for?</p>
-              <h2>Procurement leads &amp; Buyers for:</h2>
-              {AUDIENCES.map((a) => (
-                <div className="audience" key={a.title}>
-                  <h3>{a.title}</h3>
-                  <ul>
-                    {a.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <p className="eyebrow eyebrow--sage">Who is AMBIO-N for?</p>
+              <h2>Built for procurement leads and buyers across the supply chain</h2>
+              <div className="audiences">
+                {AUDIENCES.map((a) => (
+                  <article className="audience" key={a.key}>
+                    <span className="audience__icon" aria-hidden="true">
+                      {AUDIENCE_ICONS[a.key]}
+                    </span>
+                    <h3>{a.title}</h3>
+                    <p className="audience__intro">{a.intro}</p>
+                    <ul>
+                      {a.points.map((p) => (
+                        <li key={p}>
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                          {p}
+                        </li>
+                      ))}
+                    </ul>
+                    <a className="audience__cta" href={a.cta.href}>
+                      {a.cta.label} <ArrowForward size={20} />
+                    </a>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

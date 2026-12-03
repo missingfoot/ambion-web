@@ -80,27 +80,36 @@ export const MATERIAL_CATEGORIES: { title: [string, string]; img: string; query?
   { title: ["Handloom", "Fabric"], img: "/img/categories/handloom.jpg", query: "certificate=handmade" },
 ];
 
-export const AUDIENCES = [
+export const AUDIENCES: { key: "brands" | "makers" | "recyclers"; title: string; intro: string; points: string[]; cta: { label: string; href: string } }[] = [
   {
-    title: "Brands / Retailers",
+    key: "brands",
+    title: "Brands & retailers",
+    intro: "Source lower-impact materials you can stand behind.",
     points: [
-      "Find materials and suppliers of accredited low impact material",
-      "ESG metrics attributed with the fabric",
-      "Communication of sustainability / ESG for end-products.",
+      "Find accredited low-impact materials and their suppliers",
+      "ESG metrics attached to every material",
+      "Clear sustainability claims for your end products",
     ],
+    cta: { label: "Browse materials", href: MARKETPLACE_URL },
   },
   {
-    title: "Fabric/ Garment Manufacturers",
+    key: "makers",
+    title: "Fabric & garment manufacturers",
+    intro: "Turn surplus stock into revenue instead of waste.",
     points: [
-      "Supply industry with excess materials from your supply chain.",
-      "List end of run / deadstock fabric.",
-      "Commit to zero-waste supply chain.",
-      "Practice circular procurement.",
+      "Sell excess materials from your supply chain",
+      "List end-of-run and deadstock fabric",
+      "Commit to a zero-waste supply chain",
+      "Practise circular procurement",
     ],
+    cta: { label: "List your materials", href: "#contact" },
   },
   {
-    title: "Recycling Units",
-    points: ["Allow manufacturers to close the loop for their production."],
+    key: "recyclers",
+    title: "Recycling units",
+    intro: "Connect with manufacturers looking to close the loop.",
+    points: ["Help manufacturers close the loop on their production waste"],
+    cta: { label: "Get in touch", href: "#contact" },
   },
 ];
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useMarket } from "./store";
-import { Boards, Cart, Heart } from "./icons";
+import { ArrowLeft, Boards, Cart, Heart } from "./icons";
 import { MenuIcon } from "../Icons";
 
 const LINKS = [
@@ -38,8 +38,8 @@ export default function MarketNav() {
           </Link>
         ))}
         <span className="mk-nav__sep" aria-hidden="true" />
-        <Link href="/" className="mk-nav__link mk-nav__back" onClick={() => setOpen(false)}>
-          ← AMBIO-N home
+        <Link href="/" className="mk-btn mk-btn--beige mk-btn--block mk-nav__back" onClick={() => setOpen(false)}>
+          <ArrowLeft size={20} /> AMBIO-N home
         </Link>
       </nav>
       <div className="mk-nav__actions">

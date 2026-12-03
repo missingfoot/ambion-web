@@ -92,3 +92,10 @@ export const Boards = ({ size = 20, className }: P) => (
     <rect x="11" y="9.5" width="7.5" height="9" rx="1.5" />
   </svg>
 );
+
+export const ArrowLeft = ({ size = 24, className }: P) => (
+  <svg {...base(size)} viewBox="0 0 24 24" className={className}>
+    <path d="M21 12L3 12L3.5 12" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="square" />
+    <path d="M10 19L3 12L10 5" stroke="currentColor" strokeWidth="2" strokeMiterlimit="10" strokeLinecap="square" />
+  </svg>
+);

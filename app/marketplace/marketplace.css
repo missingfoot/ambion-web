@@ -2378,3 +2378,15 @@
     height: 32px;
   }
 }
+
+/* Mobile menu: AMBIO-N home as a full-width button */
+@media (max-width: 1080px) {
+  .mk-nav__back {
+    display: flex !important;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+  }
+}

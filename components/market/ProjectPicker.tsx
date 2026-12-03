@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Product } from "@/lib/marketplace";
 import { useMarket } from "./store";
-import { Check, PlusCircle } from "./icons";
+import { Check, Close, PlusCircle } from "./icons";
 
 // "Save to project" — Pinterest-board style picker opened from the + button.
 
@@ -101,7 +101,20 @@ export default function ProjectPicker({
           <>
             <div className="mk-pop__scrim" aria-hidden="true" onClick={() => setOpen(false)} />
             <div className="mk-pop" role="dialog" aria-label="Save to project" ref={pop} style={pos}>
-              <p className="mk-pop__title">Save to project</p>
+              <div className="mk-pop__head">
+                <p className="mk-pop__title">Save to project</p>
+                <button
+                  type="button"
+                  className="mk-pop__close"
+                  aria-label="Close"
+                  onClick={() => {
+                    setOpen(false);
+                    btn.current?.focus();
+                  }}
+                >
+                  <Close />
+                </button>
+              </div>
               {projects.length > 0 ? (
                 <ul className="mk-pop__list">
                   {projects.map((pr) => {

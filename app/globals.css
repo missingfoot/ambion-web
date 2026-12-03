@@ -2238,3 +2238,17 @@ textarea {
     padding: 24px 20px;
   }
 }
+
+/* Bigger stat and audience icons */
+.stat img {
+  width: 64px;
+  height: 64px;
+}
+.audience__icon {
+  width: 64px;
+  height: 64px;
+}
+.audience__icon svg {
+  width: 38px;
+  height: 38px;
+}

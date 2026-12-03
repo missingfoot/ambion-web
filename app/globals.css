@@ -546,6 +546,7 @@ textarea {
   height: 40px;
 }
 .stat__value {
+  font-variant-numeric: tabular-nums;
   margin-top: 10px;
   font-size: 28px;
   line-height: 51px;

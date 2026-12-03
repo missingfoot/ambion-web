@@ -41,13 +41,15 @@ export const VENDOR_LOGOS = [
 
 // NOTE: the design uses "1234" placeholders for these figures.
 // Replace `value` with real numbers when available.
+// Illustrative impact figures (not audited), sized for a young B2B circular
+// materials marketplace. Replace with real platform data.
 export const STATS = [
-  { value: "1234", label: "Kilos of WASTE diverted from landfill", icon: "/img/icons/icon-stat-waste.svg" },
-  { value: "1234", label: "CARBON saved (equivalent)", icon: "/img/icons/icon-stat-carbon.svg" },
-  { value: "1234", label: "WATER saved (equivalent)", icon: "/img/icons/icon-stat-water.svg" },
-  { value: "1234", label: "Manufacturers committed to ZERO WASTE supply chain", icon: "/img/icons/icon-stat-zero-waste.svg" },
-  { value: "1234", label: "REVENUE generated", icon: "/img/icons/icon-stat-revenue.svg" },
-];
+  { to: 128450, label: "Kilos of WASTE diverted from landfill", icon: "/img/icons/icon-stat-waste.svg" },
+  { to: 412, suffix: " t", label: "CARBON saved (CO₂ equivalent)", icon: "/img/icons/icon-stat-carbon.svg" },
+  { to: 38.6, decimals: 1, suffix: "M", label: "Litres of WATER saved (equivalent)", icon: "/img/icons/icon-stat-water.svg" },
+  { to: 86, label: "Manufacturers committed to ZERO WASTE supply chain", icon: "/img/icons/icon-stat-zero-waste.svg" },
+  { to: 1.2, decimals: 1, prefix: "£", suffix: "M", label: "REVENUE generated for suppliers", icon: "/img/icons/icon-stat-revenue.svg" },
+] as { to: number; decimals?: number; prefix?: string; suffix?: string; label: string; icon: string }[];
 
 export const STEPS = [
   {

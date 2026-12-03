@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactSection from "@/components/ContactSection";
+import CountUp from "@/components/CountUp";
 import Carousel from "@/components/Carousel";
 import PostCard from "@/components/PostCard";
 import VideoPlayer from "@/components/VideoPlayer";
@@ -117,7 +118,9 @@ export default function Home() {
               {STATS.map((s) => (
                 <div className="stat" key={s.label}>
                   <img src={s.icon} alt="" width={40} height={40} />
-                  <p className="stat__value">{s.value}</p>
+                  <p className="stat__value">
+                    <CountUp to={s.to} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} />
+                  </p>
                   <p className="stat__label">{s.label}</p>
                 </div>
               ))}

@@ -2077,3 +2077,88 @@
     padding: 12px 16px;
   }
 }
+
+/* Quantity stepper: number fills the space beside "kg", plain 16px text like every field */
+.mk-stepper__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+}
+.mk-stepper__field input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: right;
+}
+.mk-stepper--sm {
+  width: 152px;
+}
+.mk-stepper--sm .mk-stepper__field input,
+.mk-buy__budget input,
+.mk-input,
+.mk-affix input {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Proper back button in the drawer header */
+.mk-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  margin-left: -10px;
+  padding: 0 12px 0 6px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+.mk-back:hover {
+  background: var(--beige);
+}
+.mk-project__name {
+  display: grid;
+  gap: 6px;
+}
+.mk-project__name .mk-input {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dcdcdc;
+  border-bottom: 1px solid #dcdcdc;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+}
+.mk-project__name .mk-input:focus {
+  border-color: var(--green);
+}
+.mk-stepper--sm {
+  width: 164px;
+}
+@media (max-width: 380px) {
+  .mk-nav {
+    gap: 4px;
+    padding: 0 12px;
+  }
+  .mk-nav__brand {
+    min-width: 0;
+    font-size: 17px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-nav__icon-link {
+    gap: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .mk-nav__toggle {
+    flex: none;
+  }
+}

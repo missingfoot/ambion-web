@@ -127,7 +127,7 @@ function ProjectList() {
 }
 
 function ProjectDetail({ project: pr }: { project: Project }) {
-  const { renameProject, deleteProject, setProjectQty, removeFromProject, addLinesToCart, setPanel, openProject } = useMarket();
+  const { renameProject, deleteProject, setProjectQty, removeFromProject, addLinesToCart, setPanel } = useMarket();
   const [name, setName] = useState(pr.name);
   const [confirm, setConfirm] = useState(false);
   useEffect(() => setName(pr.name), [pr.name]);
@@ -136,12 +136,9 @@ function ProjectDetail({ project: pr }: { project: Project }) {
   return (
     <>
       <div className="mk-project__head">
-        <button className="mk-link" onClick={() => openProject(null)}>
-          ← All projects
-        </button>
         <label className="mk-project__name">
-          <span className="sr-only">Project name</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => renameProject(pr.id, name)} onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />
+          <span className="mk-label">Project name</span>
+          <input className="mk-input" value={name} onChange={(e) => setName(e.target.value)} onBlur={() => renameProject(pr.id, name)} onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />
         </label>
       </div>
       {lines.length === 0 ? (
@@ -190,7 +187,7 @@ function ProjectDetail({ project: pr }: { project: Project }) {
 }
 
 export default function Drawer() {
-  const { panel, setPanel, wishlist, projects, activeProject, cart, toggleWishlist, setCartQty, removeFromCart, addToCart } = useMarket();
+  const { panel, setPanel, openProject, wishlist, projects, activeProject, cart, toggleWishlist, setCartQty, removeFromCart, addToCart } = useMarket();
   useScrollLock(!!panel);
 
   useEffect(() => {
@@ -210,7 +207,16 @@ export default function Drawer() {
     <div className="mk-drawer" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setPanel(null)}>
       <aside className="mk-drawer__panel" role="dialog" aria-modal="true" aria-label={title}>
         <header className="mk-drawer__head">
-          <h2>{title}</h2>
+          {project ? (
+            <button className="mk-back" onClick={() => openProject(null)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              All projects
+            </button>
+          ) : (
+            <h2>{title}</h2>
+          )}
           <button className="mk-icon-btn" onClick={() => setPanel(null)} aria-label="Close">
             <Close />
           </button>

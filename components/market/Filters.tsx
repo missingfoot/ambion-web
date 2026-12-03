@@ -5,7 +5,7 @@ import { CATEGORIES, CERTIFICATES, MATERIALS, PRODUCTS, VENDORS } from "@/lib/ma
 import RangeSlider from "./RangeSlider";
 
 const MAX_PRICE = Math.ceil(Math.max(...PRODUCTS.map((p) => p.pricePerKg ?? 0)));
-const PRICE_STOPS = Array.from({ length: MAX_PRICE * 2 + 1 }, (_, i) => i / 2);
+const PRICE_STOPS = Array.from({ length: MAX_PRICE + 1 }, (_, i) => i);
 const QTY_STOPS = [0, 50, 100, 150, 200, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 7500, 10000, 15000, 20000];
 import { Caret, Check, SmallX } from "./icons";
 
@@ -197,7 +197,7 @@ export default function Filters({
           lo={f.minPrice}
           hi={f.maxPrice}
           onChange={(lo, hi) => set({ ...f, minPrice: lo, maxPrice: hi })}
-          format={(n) => `£${n % 1 ? n.toFixed(2) : n}`}
+          format={(n) => `£${Math.round(n)}`}
           prefix="£"
           suffix="/kg"
           label="price per kg"

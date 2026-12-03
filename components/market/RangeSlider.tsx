@@ -29,14 +29,14 @@ export default function RangeSlider({
   const last = stops.length - 1;
   const loIdx = lo === "" ? 0 : nearest(stops, parseFloat(lo));
   const hiIdx = hi === "" ? last : nearest(stops, parseFloat(hi));
-  const [dLo, setDLo] = useState(lo);
-  const [dHi, setDHi] = useState(hi);
-  useEffect(() => setDLo(lo), [lo]);
-  useEffect(() => setDHi(hi), [hi]);
+  const [dLo, setDLo] = useState(lo && String(Math.round(parseFloat(lo))));
+  const [dHi, setDHi] = useState(hi && String(Math.round(parseFloat(hi))));
+  useEffect(() => setDLo(lo && String(Math.round(parseFloat(lo)))), [lo]);
+  useEffect(() => setDHi(hi && String(Math.round(parseFloat(hi)))), [hi]);
 
   const setIdx = (a: number, b: number) => onChange(a <= 0 ? "" : String(stops[a]), b >= last ? "" : String(stops[b]));
   const pct = (i: number) => (i / last) * 100;
-  const clean = (v: string) => v.replace(/[^\d.]/g, "");
+  const clean = (v: string) => v.split(".")[0].replace(/\D/g, "");
 
   return (
     <div className="mk-slider">
@@ -68,13 +68,13 @@ export default function RangeSlider({
       <div className="mk-slider__inputs">
         <label className="mk-affix">
           {prefix && <span>{prefix}</span>}
-          <input inputMode="decimal" placeholder="Min" value={dLo} onChange={(e) => setDLo(clean(e.target.value))} onBlur={() => onChange(dLo, hi)} onKeyDown={(e) => e.key === "Enter" && onChange(dLo, hi)} aria-label={`Minimum ${label}`} />
+          <input inputMode="numeric" placeholder="Min" value={dLo} onChange={(e) => setDLo(clean(e.target.value))} onBlur={() => onChange(dLo, hi)} onKeyDown={(e) => e.key === "Enter" && onChange(dLo, hi)} aria-label={`Minimum ${label}`} />
           {suffix && <span>{suffix}</span>}
         </label>
         <span className="mk-slider__dash" aria-hidden="true">–</span>
         <label className="mk-affix">
           {prefix && <span>{prefix}</span>}
-          <input inputMode="decimal" placeholder="Max" value={dHi} onChange={(e) => setDHi(clean(e.target.value))} onBlur={() => onChange(lo, dHi)} onKeyDown={(e) => e.key === "Enter" && onChange(lo, dHi)} aria-label={`Maximum ${label}`} />
+          <input inputMode="numeric" placeholder="Max" value={dHi} onChange={(e) => setDHi(clean(e.target.value))} onBlur={() => onChange(lo, dHi)} onKeyDown={(e) => e.key === "Enter" && onChange(lo, dHi)} aria-label={`Maximum ${label}`} />
           {suffix && <span>{suffix}</span>}
         </label>
       </div>

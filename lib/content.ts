@@ -2,8 +2,9 @@
 // Sources: the AMBIO-N Website Redesign Figma file, plus real copy recovered
 // from the earlier WordPress site wherever the design still had placeholder text.
 
-/** The CircularSource marketplace app (Login / Register / Browse materials). */
-export const MARKETPLACE_URL = "https://circularsource.ambio-n.com/";
+/** The CircularSource marketplace (Materials Library). */
+export const MARKETPLACE_URL = "/marketplace/";
+export const SUPPLIER_DIRECTORY_URL = "/marketplace/suppliers/";
 
 export const CONTACT = {
   phone: "020 8064 0327",
@@ -19,17 +20,7 @@ export const SOCIAL = [
   { name: "YouTube", href: "#", icon: "/img/icons/social-youtube.svg" },
 ];
 
-export const PRODUCT_CATEGORIES = [
-  "100% Pure",
-  "Biofabricated",
-  "Biomass Fibre Innovations",
-  "Certified Materials",
-  "Excess Materials",
-  "Organic",
-  "Packaging & Paper",
-  "Recycled",
-  "Regenerated Synthetic Waste",
-];
+export { CATEGORIES as PRODUCT_CATEGORIES } from "./marketplace";
 
 export const PRESS_LOGOS = [
   { name: "Circular – for resource and waste professionals", src: "/img/logos/logo-circular.svg", w: 198, h: 53 },
@@ -76,15 +67,15 @@ export const STEPS = [
   },
 ];
 
-export const MATERIAL_CATEGORIES = [
+export const MATERIAL_CATEGORIES: { title: [string, string]; img: string; query?: string }[] = [
   { title: ["Material for", "Industrial Products"], img: "/img/categories/industrial.jpg" },
   { title: ["Material for", "Home Furnishings"], img: "/img/categories/home-furnishings.jpg" },
-  { title: ["Compostable", "Packaging"], img: "/img/categories/packaging.jpg" },
-  { title: ["Excess", "Material"], img: "/img/categories/excess.jpg" },
+  { title: ["Compostable", "Packaging"], img: "/img/categories/packaging.jpg", query: "category=Packaging%20%26%20Paper" },
+  { title: ["Excess", "Material"], img: "/img/categories/excess.jpg", query: "category=Excess%20Materials" },
   { title: ["Material", "for Apparel"], img: "/img/categories/apparel.jpg" },
-  { title: ["Accessories for", "Textile production"], img: "/img/categories/textile-accessories.jpg" },
-  { title: ["Plant-based", "fibre materials"], img: "/img/categories/plant-based.jpg" },
-  { title: ["Handloom", "Fabric"], img: "/img/categories/handloom.jpg" },
+  { title: ["Accessories for", "Textile production"], img: "/img/categories/textile-accessories.jpg", query: "material=Yarn" },
+  { title: ["Plant-based", "fibre materials"], img: "/img/categories/plant-based.jpg", query: "certificate=plant-based" },
+  { title: ["Handloom", "Fabric"], img: "/img/categories/handloom.jpg", query: "certificate=handmade" },
 ];
 
 export const AUDIENCES = [

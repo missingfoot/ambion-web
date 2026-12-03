@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MARKETPLACE_URL, PARTNERS, SOCIAL } from "@/lib/content";
+import { MARKETPLACE_URL, PARTNERS, SOCIAL, SUPPLIER_DIRECTORY_URL } from "@/lib/content";
 
 export default function Footer() {
   return (
@@ -38,12 +38,12 @@ export default function Footer() {
             <h2 className="eyebrow eyebrow--sage">Quick links</h2>
             <ul>
               <li><Link href="/#how-it-works">How it works</Link></li>
-              <li><a href={MARKETPLACE_URL}>Supplier Directory</a></li>
-              <li><Link href="/#materials-library">Materials library</Link></li>
+              <li><Link href={SUPPLIER_DIRECTORY_URL}>Supplier Directory</Link></li>
+              <li><Link href={MARKETPLACE_URL}>Materials library</Link></li>
               <li><Link href="/about/">About us</Link></li>
               <li><Link href="#contact">Get in touch</Link></li>
-              <li><a href={MARKETPLACE_URL}>Login</a></li>
-              <li><a href={MARKETPLACE_URL}>Register</a></li>
+              <li><Link href={MARKETPLACE_URL}>Login</Link></li>
+              <li><Link href="#contact">Register</Link></li>
             </ul>
           </div>
         </div>

@@ -84,7 +84,7 @@ export default function Header({ variant = "dark" }: Props) {
               <ul className="dropdown">
                 {PRODUCT_CATEGORIES.map((c) => (
                   <li key={c}>
-                    <Link href="/#materials-library" onClick={close}>
+                    <Link href={`${MARKETPLACE_URL}?category=${encodeURIComponent(c)}`} onClick={close}>
                       {c}
                     </Link>
                   </li>
@@ -107,14 +107,14 @@ export default function Header({ variant = "dark" }: Props) {
               </Link>
             </li>
             <li>
-              <a className="site-nav__link" href={MARKETPLACE_URL}>
+              <Link className="site-nav__link" href={MARKETPLACE_URL} onClick={close}>
                 Login
-              </a>
+              </Link>
             </li>
             <li className="site-nav__register">
-              <a className={`btn ${variant === "light" ? "btn--primary" : "btn--white"}`} href={MARKETPLACE_URL}>
+              <Link className={`btn ${variant === "light" ? "btn--primary" : "btn--white"}`} href="#contact" onClick={close}>
                 Register
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>

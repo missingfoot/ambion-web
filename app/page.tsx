@@ -51,7 +51,7 @@ export default function Home() {
                 <label className="sr-only" htmlFor="hero-search">
                   Search sustainable materials
                 </label>
-                <input id="hero-search" name="s" placeholder="Search sustainable materials" />
+                <input id="hero-search" name="q" placeholder="Search sustainable materials" />
                 <button className="btn btn--primary" type="submit">
                   Search
                 </button>
@@ -178,7 +178,7 @@ export default function Home() {
             </div>
             <Carousel className="categories" label="Material categories">
               {MATERIAL_CATEGORIES.map((c) => (
-                <a className="category" href={MARKETPLACE_URL} key={c.img}>
+                <a className="category" href={c.query ? `${MARKETPLACE_URL}?${c.query}` : MARKETPLACE_URL} key={c.img}>
                   <img src={c.img} alt="" loading="lazy" />
                   <span>
                     {c.title[0]}
@@ -213,7 +213,7 @@ export default function Home() {
                 <strong className="plan__amount">from £250 per month</strong>
                 <span>+ Stripe transaction fees</span>
               </div>
-              <a className="btn btn--primary btn--lg plan__cta" href={MARKETPLACE_URL}>
+              <a className="btn btn--primary btn--lg plan__cta" href="#contact">
                 Get Started
               </a>
             </div>

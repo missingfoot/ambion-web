@@ -49,7 +49,10 @@ export default function ProjectPicker({
         btn.current?.focus();
       }
     };
+    // Ignore the scroll that can follow the opening tap (e.g. scroll-into-view).
+    const openedAt = performance.now();
     const onScroll = (e: Event) => {
+      if (performance.now() - openedAt < 300) return;
       if (!pop.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", onDown);
@@ -133,13 +136,13 @@ export default function ProjectPicker({
               </form>
               {projects.length > 0 && (
                 <button
-                  className="mk-link mk-pop__view"
+                  className="mk-btn mk-btn--beige mk-pop__view"
                   onClick={() => {
                     setOpen(false);
                     openProject(saved[0]?.id ?? null);
                   }}
                 >
-                  {inAny ? "Open project →" : "View all projects →"}
+                  {inAny ? "Open project" : "View all projects"}
                 </button>
               )}
             </div>

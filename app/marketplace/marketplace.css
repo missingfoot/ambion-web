@@ -2,11 +2,14 @@
    CircularSource marketplace — from Figma "Marketplace" / "Marketplace - List"
    / "Product" / "Materials · Filtered results" frames
    ========================================================================== */
-.mk {
+.mk,
+.mk-pop {
   --mk-line: #ebebeb;
   --mk-bg: #f8f8f8;
   --mk-label: #a4a4a4;
   --nav-h: 64px;
+}
+.mk {
   min-height: 100vh;
   background: var(--mk-bg);
   color: var(--text);
@@ -2170,4 +2173,18 @@
 }
 .mk-card__name {
   min-height: 40px;
+}
+
+/* Save-to-project picker: visible field and a full-width "view projects" button */
+.mk-pop__new .mk-input,
+.mk-drawer__new .mk-input {
+  border: 1px solid #dcdcdc;
+}
+.mk-pop__new .mk-input:focus,
+.mk-drawer__new .mk-input:focus {
+  border-color: var(--green);
+}
+.mk-pop__view {
+  width: 100%;
+  margin-top: 12px;
 }

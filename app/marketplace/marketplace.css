@@ -1509,9 +1509,9 @@
     -webkit-overflow-scrolling: touch;
   }
   .mk-row {
-    grid-template-columns: 80px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     grid-template-areas: "img main" "img meta" "act act";
-    row-gap: 8px;
+    row-gap: 6px;
     column-gap: 14px;
   }
   .mk-row__img {
@@ -1522,14 +1522,26 @@
   }
   .mk-row .mk-meta {
     grid-area: meta;
-    align-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+  }
+  .mk-row .mk-meta div {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .mk-row .mk-meta dt {
+    font-size: 11px;
   }
   .mk-row__actions {
     grid-area: act;
+    margin-top: 6px;
   }
   .mk-row__actions .mk-btn {
     flex: 1;
     width: auto;
+    margin-left: 0;
   }
 }
 
@@ -1693,4 +1705,49 @@
 .mk-info svg {
   flex: none;
   margin-top: 1px;
+}
+
+/* Row actions: heart and + as real buttons matching the CTA */
+.mk-row__actions {
+  gap: 8px;
+}
+.mk-row__actions .mk-icon-btn,
+.mk-row__actions .mk-btn {
+  height: 40px;
+  min-height: 40px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.mk-row__actions .mk-icon-btn {
+  width: 40px;
+  border-radius: var(--radius);
+  background: var(--beige);
+}
+.mk-row__actions .mk-icon-btn:hover {
+  background: #e7e1d4;
+}
+.mk-row__actions .mk-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.mk-row__actions .mk-btn {
+  margin-left: 0;
+}
+.mk-row__img {
+  align-self: start;
+  background: none;
+}
+.mk-row__img > * {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+@media (max-width: 720px) {
+  .mk-rows {
+    gap: 8px;
+  }
+  .mk-row {
+    border: 0;
+    border-radius: var(--radius);
+  }
 }

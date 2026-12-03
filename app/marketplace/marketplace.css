@@ -2306,3 +2306,45 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Safari tints its toolbar from what sits under it. Keep the app white and
+   contain the grey to the results list; on mobile the side panels go full screen
+   and dimming uses a shadow rather than a tinted full-screen layer. */
+.mk {
+  background: var(--white);
+}
+.mk-results {
+  background: var(--mk-bg);
+  min-height: calc(100vh - var(--nav-h));
+}
+@media (max-width: 1080px) {
+  .mk-sidebar,
+  .mk-sidebar.is-open {
+    inset: 0 !important;
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+  .mk-sidebar__scrim {
+    display: none !important;
+  }
+  .mk-drawer {
+    background: var(--white);
+    animation: none;
+  }
+  .mk-drawer__panel {
+    width: 100%;
+    box-shadow: none;
+  }
+  .mk-modal {
+    background: transparent;
+  }
+  .mk-modal__dialog {
+    box-shadow: 0 0 0 100vmax rgba(9, 52, 44, 0.45);
+  }
+  .mk-pop__scrim {
+    background: transparent !important;
+  }
+  .mk-pop {
+    box-shadow: 0 0 0 100vmax rgba(9, 52, 44, 0.45) !important;
+  }
+}

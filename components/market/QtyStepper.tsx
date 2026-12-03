@@ -48,7 +48,7 @@ export default function QtyStepper({
         <input
           inputMode="numeric"
           value={draft ?? String(value)}
-          style={{ width: `${Math.max(2, (draft ?? String(value)).length) + 0.6}ch` }}
+          style={{ width: `${Math.max(2, (draft ?? String(value)).length) + 1.2}ch` }}
           onChange={(e) => setDraft(e.target.value.replace(/\D/g, ""))}
           onBlur={commit}
           onKeyDown={(e) => e.key === "Enter" && commit()}

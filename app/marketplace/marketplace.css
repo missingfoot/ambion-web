@@ -1908,3 +1908,51 @@
     font-size: 16px !important;
   }
 }
+.mk-stepper__field input {
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+.mk-stepper__field input {
+  flex: none;
+}
+.mk-stepper__field span {
+  flex: none;
+}
+@media (max-width: 400px) {
+  .mk-buy__field .mk-stepper > button {
+    width: 34px;
+  }
+}
+.mk-label__unit {
+  display: none;
+}
+@media (max-width: 480px) {
+  .mk-label__unit {
+    display: inline;
+  }
+  .mk-buy__field .mk-stepper__field span {
+    display: none;
+  }
+  .mk-buy__est span {
+    white-space: nowrap;
+  }
+  .mk-buy__est strong {
+    font-size: 20px;
+  }
+}
+.mk-stepper > button {
+  flex: none;
+}
+.mk-stepper {
+  flex: none;
+}
+.mk-buy__field .mk-stepper {
+  flex: 1 1 auto;
+}
+.mk-line__qty {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}

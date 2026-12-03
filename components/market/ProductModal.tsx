@@ -116,7 +116,9 @@ export default function ProductModal({ product: p, onClose }: { product: Product
             <div className="mk-buy">
               <div className={`mk-buy__fields${price == null ? " mk-buy__fields--single" : ""}`}>
                 <div className="mk-buy__field">
-                  <p className="mk-label">Quantity</p>
+                  <p className="mk-label">
+                    Quantity<span className="mk-label__unit"> (kg)</span>
+                  </p>
                   <QtyStepper value={qty} min={p.minOrderKg} max={p.qtyKg} onChange={(v) => { setQty(v); setBudget(""); }} label="Quantity" />
                 </div>
                 {price != null && (

@@ -36,7 +36,7 @@ export const VENDOR_LOGOS: { name: string; src: string; w: number; h: number; so
   { name: "IKEA", src: "/img/logos/ikea.png", w: 103, h: 58, solid: true },
   { name: "Sleepeezee", src: "/img/logos/sleepeezee.png", w: 156, h: 40 },
   { name: "B&Q", src: "/img/logos/bq.png", w: 60, h: 60, solid: true },
-  { name: "Dunelm", src: "/img/logos/dunelm.png", w: 104, h: 40 },
+  { name: "Dunelm", src: "/img/logos/dunelm.svg", w: 283, h: 108 },
 ];
 
 // NOTE: the design uses "1234" placeholders for these figures.

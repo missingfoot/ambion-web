@@ -2445,3 +2445,12 @@ textarea {
     font-size: 16px;
   }
 }
+.video__cover .video__play {
+  background: var(--white);
+  color: var(--green);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.video__cover:hover .video__play,
+.video__cover:focus-visible .video__play {
+  background: var(--white);
+}

@@ -817,36 +817,72 @@
 .mk-buy .mk-label {
   margin-bottom: 6px;
 }
-.mk-buy__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
+.mk-buy__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
-.mk-buy__est {
-  text-align: right;
+.mk-buy__fields--single {
+  grid-template-columns: 1fr;
 }
-.mk-buy__est strong {
+.mk-buy__field {
   display: block;
-  font-size: 24px;
-  line-height: 30px;
-  color: var(--green-dark);
+  min-width: 0;
 }
-.mk-buy__est span {
-  font-size: 12px;
-  color: var(--mk-label);
+.mk-buy__field .mk-label {
+  display: block;
+}
+.mk-buy__field .mk-stepper,
+.mk-buy__budget {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  border: 1px solid #dcdcdc;
+  border-radius: 2px;
+}
+.mk-buy__field .mk-stepper__field {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+.mk-buy__field .mk-stepper__field input {
+  max-width: 100%;
+  min-width: 0;
 }
 .mk-buy__budget {
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--mk-label);
+}
+.mk-buy__budget input {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.mk-buy__budget input::placeholder {
+  font-weight: 400;
+}
+.mk-buy__est {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
+  gap: 16px;
+  padding: 14px 16px;
+  background: #f6f3ed;
+  border-radius: 4px;
+}
+.mk-buy__est .mk-label {
+  margin-bottom: 2px;
+}
+.mk-buy__est span {
+  font-size: 12px;
   color: var(--muted);
 }
-.mk-buy__budget .mk-affix {
-  width: 160px;
+.mk-buy__est strong {
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--green-dark);
+  white-space: nowrap;
 }
 .mk-buy__note {
   font-size: 12px;
@@ -1578,8 +1614,14 @@
   .mk-modal__certs .mk-label {
     margin-top: 0;
   }
-  .mk-buy__est {
-    text-align: left;
+  .mk-buy__field .mk-stepper > button {
+    width: 38px;
+  }
+  .mk-buy__field .mk-stepper__field {
+    padding: 0 4px;
+  }
+  .mk-buy__fields {
+    gap: 10px;
   }
   .mk-modal__row .mk-btn {
     flex: 1 1 calc(50% - 4px);

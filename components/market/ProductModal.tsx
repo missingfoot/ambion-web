@@ -114,34 +114,36 @@ export default function ProductModal({ product: p, onClose }: { product: Product
             <hr />
 
             <div className="mk-buy">
-              <div className="mk-buy__row">
-                <div>
+              <div className={`mk-buy__fields${price == null ? " mk-buy__fields--single" : ""}`}>
+                <div className="mk-buy__field">
                   <p className="mk-label">Quantity</p>
                   <QtyStepper value={qty} min={p.minOrderKg} max={p.qtyKg} onChange={(v) => { setQty(v); setBudget(""); }} label="Quantity" />
                 </div>
-                <div className="mk-buy__est" aria-live="polite">
+                {price != null && (
+                  <label className="mk-buy__field">
+                    <span className="mk-label">Or set a budget</span>
+                    <span className="mk-affix mk-buy__budget">
+                      <span>£</span>
+                      <input inputMode="decimal" placeholder="e.g. 2,000" value={budget} onChange={(e) => onBudget(e.target.value)} aria-label="Budget in pounds" />
+                    </span>
+                  </label>
+                )}
+              </div>
+              <div className="mk-buy__est" aria-live="polite">
+                <div>
                   <p className="mk-label">Estimated price</p>
-                  <strong>{price != null ? formatGBP(qty * price) : "On enquiry"}</strong>
                   {price != null && (
                     <span>
-                      {qty.toLocaleString("en-GB")} kg × {formatGBP(price)}
+                      {qty.toLocaleString("en-GB")} kg × {formatGBP(price)}/kg
                     </span>
                   )}
                 </div>
+                <strong>{price != null ? formatGBP(qty * price) : "On enquiry"}</strong>
               </div>
-              {price != null && (
-                <label className="mk-buy__budget">
-                  <span>Or work from a budget</span>
-                  <span className="mk-affix">
-                    <span>£</span>
-                    <input inputMode="decimal" placeholder="e.g. 2,000" value={budget} onChange={(e) => onBudget(e.target.value)} aria-label="Budget in pounds" />
-                  </span>
-                </label>
-              )}
               <p className="mk-buy__note">
                 {underMin
                   ? `Budget is under the minimum order (${formatGBP(p.minOrderKg * price!)} for ${p.minOrderKg} kg).`
-                  : `Minimum order ${p.minOrderKg} kg · up to ${p.qtyKg.toLocaleString("en-GB")} kg available. − / + change it by 100 kg.`}
+                  : `Min. order ${p.minOrderKg} kg · ${p.qtyKg.toLocaleString("en-GB")} kg available · − / + steps of 100 kg`}
               </p>
               <button
                 className="mk-btn mk-btn--primary mk-btn--block"

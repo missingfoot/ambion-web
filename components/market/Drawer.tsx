@@ -1,17 +1,192 @@
 "use client";
 
-import { useEffect } from "react";
-import { PRODUCTS, formatPrice } from "@/lib/marketplace";
+import { useEffect, useState } from "react";
+import { PRODUCTS, formatGBP, formatPrice, type Product } from "@/lib/marketplace";
 import { CONTACT } from "@/lib/content";
-import { useMarket } from "./store";
+import { useMarket, type Line, type Project } from "./store";
 import { Close } from "./icons";
+import QtyStepper from "./QtyStepper";
+import Thumb from "./Thumb";
+import useScrollLock from "./useScrollLock";
 
-/* eslint-disable @next/next/no-img-element */
+const byId = (id: string) => PRODUCTS.find((p) => p.id === id);
 
-const TITLES = { wishlist: "Wish List", cart: "Cart", projects: "Projects" } as const;
+function totals(lines: Line[]) {
+  let total = 0;
+  let enquire = 0;
+  let kg = 0;
+  for (const l of lines) {
+    const p = byId(l.id);
+    if (!p) continue;
+    kg += l.qty;
+    if (p.pricePerKg == null) enquire++;
+    else total += p.pricePerKg * l.qty;
+  }
+  return { total, enquire, kg };
+}
+
+function procurementHref(title: string, lines: Line[]) {
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(
+    "Hello,\n\nI would like to procure the following materials:\n\n" +
+      lines.map((l) => `- ${byId(l.id)?.name} (${byId(l.id)?.sku}): ${l.qty} kg`).join("\n") +
+      "\n\nThanks,\n",
+  )}`;
+}
+
+function LineItem({ p, qty, onQty, onRemove }: { p: Product; qty: number; onQty: (n: number) => void; onRemove: () => void }) {
+  return (
+    <li className="mk-line">
+      <Thumb product={p} className="mk-line__img" />
+      <div className="mk-line__body">
+        <p className="mk-drawer__name">{p.name}</p>
+        <p className="mk-drawer__meta">
+          {formatPrice(p.pricePerKg)} · {p.vendor}
+        </p>
+        <div className="mk-line__qty">
+          <QtyStepper value={qty} min={p.minOrderKg} max={p.qtyKg} onChange={onQty} label={`Quantity for ${p.name}`} size="sm" />
+          <strong>{p.pricePerKg != null ? formatGBP(p.pricePerKg * qty) : "On enquiry"}</strong>
+        </div>
+        <button className="mk-link" onClick={onRemove}>
+          Remove
+        </button>
+      </div>
+    </li>
+  );
+}
+
+function Summary({ lines, children }: { lines: Line[]; children: React.ReactNode }) {
+  const t = totals(lines);
+  return (
+    <footer className="mk-drawer__foot">
+      <p>
+        <span>
+          Estimated total <small>({t.kg.toLocaleString("en-GB")} kg)</small>
+        </span>
+        <strong>{formatGBP(t.total)}</strong>
+      </p>
+      {t.enquire > 0 && (
+        <p className="mk-drawer__note">
+          Plus {t.enquire} “enquire within” item{t.enquire > 1 ? "s" : ""}, priced by the vendor.
+        </p>
+      )}
+      {children}
+    </footer>
+  );
+}
+
+function ProjectList() {
+  const { projects, openProject, createProject } = useMarket();
+  const [name, setName] = useState("");
+  return (
+    <>
+      <form
+        className="mk-pop__new mk-drawer__new"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!name.trim()) return;
+          openProject(createProject(name));
+          setName("");
+        }}
+      >
+        <input className="mk-input mk-input--sm" placeholder="New project name" value={name} onChange={(e) => setName(e.target.value)} aria-label="New project name" />
+        <button className="mk-btn mk-btn--primary" type="submit" disabled={!name.trim()}>
+          Create
+        </button>
+      </form>
+      {projects.length === 0 ? (
+        <p className="mk-drawer__empty">Use the + button on any material to save it to a project. Each project keeps its own quantities, so you can buy a whole project in one go.</p>
+      ) : (
+        <ul className="mk-boards">
+          {projects.map((pr) => {
+            const t = totals(pr.items);
+            const covers = pr.items.slice(0, 4).map((l) => byId(l.id)).filter(Boolean) as Product[];
+            return (
+              <li key={pr.id}>
+                <button className="mk-board" onClick={() => openProject(pr.id)}>
+                  <span className={`mk-board__covers mk-board__covers--${Math.max(1, covers.length)}`}>
+                    {covers.length ? covers.map((p) => <Thumb key={p.id} product={p} />) : <span className="mk-board__blank" />}
+                  </span>
+                  <span className="mk-board__name">{pr.name}</span>
+                  <span className="mk-board__meta">
+                    {pr.items.length} material{pr.items.length === 1 ? "" : "s"}
+                    {t.total > 0 && ` · ${formatGBP(t.total)}`}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function ProjectDetail({ project: pr }: { project: Project }) {
+  const { renameProject, deleteProject, setProjectQty, removeFromProject, addLinesToCart, setPanel, openProject } = useMarket();
+  const [name, setName] = useState(pr.name);
+  const [confirm, setConfirm] = useState(false);
+  useEffect(() => setName(pr.name), [pr.name]);
+  const lines = pr.items.filter((l) => byId(l.id));
+
+  return (
+    <>
+      <div className="mk-project__head">
+        <button className="mk-link" onClick={() => openProject(null)}>
+          ← All projects
+        </button>
+        <label className="mk-project__name">
+          <span className="sr-only">Project name</span>
+          <input value={name} onChange={(e) => setName(e.target.value)} onBlur={() => renameProject(pr.id, name)} onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()} />
+        </label>
+      </div>
+      {lines.length === 0 ? (
+        <p className="mk-drawer__empty">This project is empty. Use the + button on any material to add it here.</p>
+      ) : (
+        <ul className="mk-drawer__list">
+          {lines.map((l) => (
+            <LineItem key={l.id} p={byId(l.id)!} qty={l.qty} onQty={(q) => setProjectQty(pr.id, l.id, q)} onRemove={() => removeFromProject(pr.id, l.id)} />
+          ))}
+        </ul>
+      )}
+      <Summary lines={lines}>
+        <div className="mk-drawer__actions">
+          <button
+            className="mk-btn mk-btn--primary"
+            disabled={!lines.length}
+            onClick={() => {
+              addLinesToCart(lines);
+              setPanel("cart");
+            }}
+          >
+            Buy all · add to cart
+          </button>
+          <a className={`mk-btn mk-btn--beige${lines.length ? "" : " is-disabled"}`} href={lines.length ? procurementHref(`Procurement request: ${pr.name}`, lines) : undefined}>
+            Request quote
+          </a>
+        </div>
+        {confirm ? (
+          <p className="mk-drawer__note">
+            Delete “{pr.name}”?{" "}
+            <button className="mk-link" onClick={() => deleteProject(pr.id)}>
+              Delete
+            </button>{" "}
+            <button className="mk-link" onClick={() => setConfirm(false)}>
+              Cancel
+            </button>
+          </p>
+        ) : (
+          <button className="mk-link mk-drawer__danger" onClick={() => setConfirm(true)}>
+            Delete project
+          </button>
+        )}
+      </Summary>
+    </>
+  );
+}
 
 export default function Drawer() {
-  const { panel, setPanel, wishlist, projects, cart, toggleWishlist, toggleProject, setCartQty, removeFromCart, addToCart } = useMarket();
+  const { panel, setPanel, wishlist, projects, activeProject, cart, toggleWishlist, setCartQty, removeFromCart, addToCart } = useMarket();
+  useScrollLock(!!panel);
 
   useEffect(() => {
     if (!panel) return;
@@ -21,85 +196,69 @@ export default function Drawer() {
   }, [panel, setPanel]);
 
   if (!panel) return null;
-  const byId = (id: string) => PRODUCTS.find((p) => p.id === id);
-
-  const ids = panel === "wishlist" ? wishlist : panel === "projects" ? projects : cart.map((l) => l.id);
-  const items = ids.map(byId).filter(Boolean) as typeof PRODUCTS;
-
-  const total = cart.reduce((sum, l) => {
-    const p = byId(l.id);
-    return p?.pricePerKg != null ? sum + p.pricePerKg * l.qty : sum;
-  }, 0);
-  const hasEnquire = cart.some((l) => byId(l.id)?.pricePerKg == null);
-
-  const quoteHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Procurement request")}&body=${encodeURIComponent(
-    "Hello,\n\nI would like to procure the following materials:\n\n" +
-      cart.map((l) => `- ${byId(l.id)?.name} (${byId(l.id)?.sku}): ${l.qty} kg`).join("\n") +
-      "\n\nThanks,\n",
-  )}`;
+  const project = panel === "projects" ? projects.find((p) => p.id === activeProject) : undefined;
+  const title = panel === "wishlist" ? "Wish List" : panel === "cart" ? "Cart" : project ? "Project" : "Projects";
+  const cartLines = cart.filter((l) => byId(l.id));
+  const wished = wishlist.map(byId).filter(Boolean) as Product[];
 
   return (
     <div className="mk-drawer" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setPanel(null)}>
-      <aside className="mk-drawer__panel" role="dialog" aria-modal="true" aria-label={TITLES[panel]}>
+      <aside className="mk-drawer__panel" role="dialog" aria-modal="true" aria-label={title}>
         <header className="mk-drawer__head">
-          <h2>{TITLES[panel]}</h2>
+          <h2>{title}</h2>
           <button className="mk-icon-btn" onClick={() => setPanel(null)} aria-label="Close">
             <Close />
           </button>
         </header>
 
-        {items.length === 0 ? (
-          <p className="mk-drawer__empty">
-            {panel === "cart"
-              ? "Your cart is empty."
-              : panel === "wishlist"
-                ? "Tap the heart on any material to save it here."
-                : "Add materials to a project to group them for a sourcing brief."}
-          </p>
-        ) : (
-          <ul className="mk-drawer__list">
-            {items.map((p) => {
-              const line = cart.find((l) => l.id === p.id);
-              return (
-                <li key={p.id}>
-                  <img src={p.img} alt="" />
-                  <div>
-                    <p className="mk-drawer__name">{p.name}</p>
-                    <p className="mk-drawer__meta">{formatPrice(p.pricePerKg)} · {p.vendor}</p>
-                    {panel === "cart" && line ? (
-                      <div className="mk-drawer__qty">
-                        <label>
-                          <span className="sr-only">Quantity for {p.name}</span>
-                          <input type="number" min={1} value={line.qty} onChange={(e) => setCartQty(p.id, Number(e.target.value))} /> kg
-                        </label>
-                        <button className="mk-link" onClick={() => removeFromCart(p.id)}>Remove</button>
-                      </div>
-                    ) : (
-                      <div className="mk-drawer__qty">
-                        <button className="mk-link" onClick={() => addToCart(p.id, p.minOrderKg)}>Add to cart</button>
-                        <button className="mk-link" onClick={() => (panel === "wishlist" ? toggleWishlist(p.id) : toggleProject(p.id))}>
+        <div className="mk-drawer__scroll">
+          {panel === "projects" && (project ? <ProjectDetail project={project} /> : <ProjectList />)}
+
+          {panel === "wishlist" &&
+            (wished.length === 0 ? (
+              <p className="mk-drawer__empty">Tap the heart on any material to save it here.</p>
+            ) : (
+              <ul className="mk-drawer__list">
+                {wished.map((p) => (
+                  <li key={p.id} className="mk-line">
+                    <Thumb product={p} className="mk-line__img" />
+                    <div className="mk-line__body">
+                      <p className="mk-drawer__name">{p.name}</p>
+                      <p className="mk-drawer__meta">
+                        {formatPrice(p.pricePerKg)} · {p.vendor}
+                      </p>
+                      <div className="mk-drawer__links">
+                        <button className="mk-link" onClick={() => addToCart(p.id, p.minOrderKg)}>
+                          Add to cart
+                        </button>
+                        <button className="mk-link" onClick={() => toggleWishlist(p.id)}>
                           Remove
                         </button>
                       </div>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ))}
 
-        {panel === "cart" && cart.length > 0 && (
-          <footer className="mk-drawer__foot">
-            <p>
-              <span>Estimated total</span>
-              <strong>£{total.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
-            </p>
-            {hasEnquire && <p className="mk-drawer__note">Plus “enquire within” items, priced by the vendor.</p>}
-            <a className="mk-btn mk-btn--primary" href={quoteHref}>
+          {panel === "cart" &&
+            (cartLines.length === 0 ? (
+              <p className="mk-drawer__empty">Your cart is empty.</p>
+            ) : (
+              <ul className="mk-drawer__list">
+                {cartLines.map((l) => (
+                  <LineItem key={l.id} p={byId(l.id)!} qty={l.qty} onQty={(q) => setCartQty(l.id, q)} onRemove={() => removeFromCart(l.id)} />
+                ))}
+              </ul>
+            ))}
+        </div>
+
+        {panel === "cart" && cartLines.length > 0 && (
+          <Summary lines={cartLines}>
+            <a className="mk-btn mk-btn--primary" href={procurementHref("Procurement request", cartLines)}>
               Request procurement
             </a>
-          </footer>
+          </Summary>
         )}
       </aside>
     </div>

@@ -6,6 +6,9 @@ import Filters, { chipsFor, EMPTY, type FilterState } from "./Filters";
 import ProductCard from "./ProductCard";
 import ProductModal from "./ProductModal";
 import { Close, FilterIcon, GridIcon, ListIcon, SmallX } from "./icons";
+import useScrollLock from "./useScrollLock";
+
+const PAGE = 48;
 
 const LIST_KEYS = ["categories", "certificates", "materials", "vendors"] as const;
 const PARAM: Record<(typeof LIST_KEYS)[number], string> = {
@@ -67,6 +70,8 @@ export default function MaterialsLibrary() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [mobileFilters, setMobileFilters] = useState(false);
+  const [limit, setLimit] = useState(PAGE);
+  useScrollLock(mobileFilters);
 
   useEffect(() => {
     const u = readUrl();
@@ -81,6 +86,7 @@ export default function MaterialsLibrary() {
   }, [f, openId, view, ready]);
 
   const results = useMemo(() => PRODUCTS.filter((p) => matches(p, f)), [f]);
+  useEffect(() => setLimit(PAGE), [f]);
 
   // Facet counts: how many products each option would match given the other filters.
   const counts = useMemo(() => {
@@ -123,24 +129,28 @@ export default function MaterialsLibrary() {
 
       <section className="mk-results" aria-labelledby="mk-results-title">
         <header className="mk-results__head">
-          <div>
+          <div className="mk-results__title">
             <h1 id="mk-results-title">{chips.length ? "Matching materials" : "All Materials"}</h1>
             <p className="mk-results__summary">
-              {results.length} {results.length === 1 ? "material" : "materials"}
-              {chips.length > 0 && <> · {chips.map((c) => c.label).join(" · ")}</>}
+              <strong>
+                {results.length} {results.length === 1 ? "material" : "materials"}
+              </strong>
+              {chips.length > 0 && <span className="mk-results__chips"> · {chips.map((c) => c.label).join(" · ")}</span>}
             </p>
           </div>
-          <div className="mk-views" role="group" aria-label="Layout">
-            <button className={view === "card" ? "is-active" : ""} aria-pressed={view === "card"} onClick={() => setView("card")}>
-              <GridIcon /> <span>Card view</span>
-            </button>
-            <button className={view === "list" ? "is-active" : ""} aria-pressed={view === "list"} onClick={() => setView("list")}>
-              <ListIcon /> <span>List view</span>
+          <div className="mk-results__tools">
+            <div className="mk-views" role="group" aria-label="Layout">
+              <button className={view === "card" ? "is-active" : ""} aria-pressed={view === "card"} aria-label="Card view" onClick={() => setView("card")}>
+                <GridIcon /> <span>Card view</span>
+              </button>
+              <button className={view === "list" ? "is-active" : ""} aria-pressed={view === "list"} aria-label="List view" onClick={() => setView("list")}>
+                <ListIcon /> <span>List view</span>
+              </button>
+            </div>
+            <button className="mk-btn mk-btn--primary mk-filters-btn" onClick={() => setMobileFilters(true)}>
+              <FilterIcon /> Filters{chips.length > 0 && <span className="mk-filters-btn__n">{chips.length}</span>}
             </button>
           </div>
-          <button className="mk-btn mk-btn--primary mk-filters-btn" onClick={() => setMobileFilters(true)}>
-            <FilterIcon /> Filters{chips.length ? ` (${chips.length})` : ""}
-          </button>
         </header>
 
         {results.length === 0 ? (
@@ -152,12 +162,23 @@ export default function MaterialsLibrary() {
           </div>
         ) : (
           <div className={view === "card" ? "mk-grid" : "mk-rows"}>
-            {results.map((p) => (
+            {results.slice(0, limit).map((p) => (
               <ProductCard key={p.id} product={p} view={view} onOpen={onOpen} />
             ))}
           </div>
         )}
-        {results.length > 0 && <p className="mk-end">You’ve viewed all {chips.length ? "matching " : ""}materials</p>}
+        {results.length > limit ? (
+          <div className="mk-more">
+            <p>
+              Showing {limit} of {results.length}
+            </p>
+            <button className="mk-btn mk-btn--beige" onClick={() => setLimit((n) => n + PAGE)}>
+              Show more materials
+            </button>
+          </div>
+        ) : (
+          results.length > 0 && <p className="mk-end">You’ve viewed all {chips.length ? "matching " : ""}materials</p>
+        )}
       </section>
 
       {open && <ProductModal product={open} onClose={onClose} />}

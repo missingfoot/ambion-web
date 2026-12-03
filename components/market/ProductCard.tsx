@@ -2,9 +2,9 @@
 
 import { formatPrice, formatQty, type Product } from "@/lib/marketplace";
 import { useMarket } from "./store";
-import { Heart, PlusCircle } from "./icons";
-
-/* eslint-disable @next/next/no-img-element */
+import { Heart } from "./icons";
+import ProjectPicker from "./ProjectPicker";
+import Thumb from "./Thumb";
 
 export default function ProductCard({
   product: p,
@@ -15,9 +15,8 @@ export default function ProductCard({
   view: "card" | "list";
   onOpen: (p: Product) => void;
 }) {
-  const { wishlist, projects, toggleWishlist, toggleProject, addToCart } = useMarket();
+  const { wishlist, toggleWishlist, addToCart, setPanel } = useMarket();
   const wished = wishlist.includes(p.id);
-  const inProject = projects.includes(p.id);
   const enquire = p.pricePerKg == null;
 
   const cta = enquire ? (
@@ -25,7 +24,13 @@ export default function ProductCard({
       Contact vendor
     </button>
   ) : (
-    <button className="mk-btn mk-btn--beige mk-card__cta" onClick={() => addToCart(p.id, p.minOrderKg)}>
+    <button
+      className="mk-btn mk-btn--beige mk-card__cta"
+      onClick={() => {
+        addToCart(p.id, p.minOrderKg);
+        setPanel("cart");
+      }}
+    >
       Add to Cart
     </button>
   );
@@ -43,33 +48,35 @@ export default function ProductCard({
     </dl>
   );
 
+  const wish = (cls: string, size?: number) => (
+    <button
+      className={`${cls}${wished ? " is-on" : ""}`}
+      aria-pressed={wished}
+      aria-label={wished ? `Remove ${p.name} from wish list` : `Add ${p.name} to wish list`}
+      onClick={() => toggleWishlist(p.id)}
+    >
+      <Heart size={size} filled={wished} />
+    </button>
+  );
+
   if (view === "list") {
     return (
       <article className="mk-row">
         <button className="mk-row__img" onClick={() => onOpen(p)} aria-label={`View ${p.name}`}>
-          <img src={p.img} alt="" loading="lazy" />
+          <Thumb product={p} />
         </button>
-        <h3 className="mk-row__name">
-          <button onClick={() => onOpen(p)}>{p.name}</button>
-        </h3>
+        <div className="mk-row__main">
+          <h3 className="mk-row__name">
+            <button onClick={() => onOpen(p)}>{p.name}</button>
+          </h3>
+          <p className="mk-row__vendor">{p.vendor}</p>
+        </div>
         {meta}
-        <button
-          className={`mk-icon-btn${wished ? " is-on" : ""}`}
-          aria-pressed={wished}
-          aria-label={wished ? "Remove from wish list" : "Add to wish list"}
-          onClick={() => toggleWishlist(p.id)}
-        >
-          <Heart filled={wished} />
-        </button>
-        <button
-          className={`mk-icon-btn${inProject ? " is-on" : ""}`}
-          aria-pressed={inProject}
-          aria-label={inProject ? "Remove from project" : "Add to project"}
-          onClick={() => toggleProject(p.id)}
-        >
-          <PlusCircle filled={inProject} />
-        </button>
-        {cta}
+        <div className="mk-row__actions">
+          {wish("mk-icon-btn")}
+          <ProjectPicker product={p} />
+          {cta}
+        </div>
       </article>
     );
   }
@@ -77,16 +84,12 @@ export default function ProductCard({
   return (
     <article className="mk-card">
       <button className="mk-card__img" onClick={() => onOpen(p)} aria-label={`View ${p.name}`}>
-        <img src={p.img} alt="" loading="lazy" />
+        <Thumb product={p} />
       </button>
-      <button
-        className={`mk-card__wish${wished ? " is-on" : ""}`}
-        aria-pressed={wished}
-        aria-label={wished ? "Remove from wish list" : "Add to wish list"}
-        onClick={() => toggleWishlist(p.id)}
-      >
-        <Heart size={20} filled={wished} />
-      </button>
+      <div className="mk-card__fabs">
+        {wish("mk-card__fab", 20)}
+        <ProjectPicker product={p} variant="overlay" />
+      </div>
       <div className="mk-card__body">
         <h3 className="mk-card__name">
           <button onClick={() => onOpen(p)}>{p.name}</button>

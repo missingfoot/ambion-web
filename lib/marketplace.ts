@@ -353,3 +353,18 @@ function generateSampleProducts(offset: number): Product[] {
 }
 
 PRODUCTS.push(...generateSampleProducts(PRODUCTS.length));
+
+// Sample products reuse the real material photos, spread out so the same photo
+// never appears within six places of itself in the default order.
+{
+  const photos = [...new Set(PRODUCTS.map((p) => p.img).filter(Boolean))];
+  const r = rng(4242);
+  const recent: string[] = PRODUCTS.filter((p) => p.img).slice(-6).map((p) => p.img);
+  for (const p of PRODUCTS) {
+    if (p.img) continue;
+    const options = photos.filter((ph) => !recent.includes(ph));
+    p.img = options[Math.floor(r() * options.length)];
+    recent.push(p.img);
+    if (recent.length > 6) recent.shift();
+  }
+}

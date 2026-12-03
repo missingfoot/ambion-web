@@ -83,3 +83,12 @@ export const FilterIcon = ({ size = 18, className }: P) => (
     <path d="M2 4h14M4.5 9h9M7 14h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
+
+export const Boards = ({ size = 20, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden className={className} fill="currentColor">
+    <rect x="1.5" y="1.5" width="7.5" height="10" rx="1.5" />
+    <rect x="11" y="1.5" width="7.5" height="6" rx="1.5" />
+    <rect x="1.5" y="13.5" width="7.5" height="5" rx="1.5" />
+    <rect x="11" y="9.5" width="7.5" height="9" rx="1.5" />
+  </svg>
+);

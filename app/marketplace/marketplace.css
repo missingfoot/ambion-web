@@ -2360,3 +2360,21 @@
   justify-self: start;
   font-size: 15px;
 }
+
+/* Brand: just the mountain mark */
+.mk-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  overflow: visible !important;
+}
+.mk-nav__brand img {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+@media (max-width: 1080px) {
+  .mk-nav__brand img {
+    height: 32px;
+  }
+}

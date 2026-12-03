@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useMarket } from "./store";
-import { Cart, Heart } from "./icons";
+import { Boards, Cart, Heart } from "./icons";
 import { MenuIcon } from "../Icons";
 
 const LINKS = [
@@ -21,8 +21,9 @@ export default function MarketNav() {
 
   return (
     <header className={`mk-nav${open ? " is-open" : ""}`}>
-      <Link href="/marketplace/" className="mk-nav__brand">
-        CircularSource
+      <Link href="/marketplace/" className="mk-nav__brand" aria-label="CircularSource materials library">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/img/favicon.svg" alt="" width={74} height={48} />
       </Link>
       <nav className="mk-nav__links" aria-label="Marketplace">
         {LINKS.map((l) => (
@@ -37,9 +38,6 @@ export default function MarketNav() {
           </Link>
         ))}
         <span className="mk-nav__sep" aria-hidden="true" />
-        <button className="mk-nav__link" onClick={() => { setPanel("projects"); setOpen(false); }}>
-          Projects{projects.length > 0 && <span className="mk-badge mk-badge--soft">{projects.length}</span>}
-        </button>
         <Link href="/" className="mk-nav__link mk-nav__back" onClick={() => setOpen(false)}>
           ← AMBIO-N home
         </Link>
@@ -48,6 +46,10 @@ export default function MarketNav() {
         <button className="mk-nav__link mk-nav__icon-link" onClick={() => setPanel("wishlist")} aria-label={`Wish list, ${wishlist.length} items`}>
           <Heart size={18} filled /> <span className="mk-nav__label">Wish List</span>
           <span className="mk-badge">{wishlist.length}</span>
+        </button>
+        <button className="mk-nav__link mk-nav__icon-link" onClick={() => setPanel("projects")} aria-label={`Projects, ${projects.length}`}>
+          <Boards size={18} /> <span className="mk-nav__label">Projects</span>
+          <span className="mk-badge">{projects.length}</span>
         </button>
         <button className="mk-nav__link mk-nav__icon-link" onClick={() => setPanel("cart")} aria-label={`Cart, ${cartCount} items`}>
           <Cart size={18} /> <span className="mk-nav__label">Cart</span>

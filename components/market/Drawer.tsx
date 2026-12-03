@@ -97,11 +97,6 @@ function Summary({ lines, children }: { lines: Line[]; children: React.ReactNode
           <strong>{formatGBP(t.total)}</strong>
         </p>
       )}
-      {t.enquire > 0 && (
-        <p className="mk-drawer__note">
-          Plus {t.enquire} “enquire within” item{t.enquire > 1 ? "s" : ""}, priced by the vendor.
-        </p>
-      )}
       {children}
     </footer>
   );

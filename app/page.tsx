@@ -124,7 +124,7 @@ export default function Home() {
         {/* ── Video ────────────────────────────────────────── */}
         <section className="video-section" id="video">
           <div className="container video-section__inner">
-            <VideoPlayer vimeoId="360719955" title="Sourcing with AMBIO-N" />
+            <VideoPlayer title="Join the Materials Revolution" poster="/img/photos/video-cover.jpg" duration="1:39" vimeoId="360719955" />
             <div className="video-section__text">
               <h2>Sourcing with AMBIO-N</h2>
               <p>

@@ -156,7 +156,7 @@ export default function ProductModal({ product: p, onClose }: { product: Product
               <p className="mk-buy__note">
                 {underMin
                   ? `Budget is under the minimum order (${formatGBP(p.minOrderKg * price!)} for ${p.minOrderKg} kg).`
-                  : `Min. order ${p.minOrderKg} kg · ${p.qtyKg.toLocaleString("en-GB")} kg available · − / + steps of 100 kg`}
+                  : `Min. order ${p.minOrderKg} kg · ${p.qtyKg.toLocaleString("en-GB")} kg available`}
               </p>
               <button
                 className="mk-btn mk-btn--primary mk-btn--block"

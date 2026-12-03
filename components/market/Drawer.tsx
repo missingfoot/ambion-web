@@ -96,20 +96,25 @@ function ProjectList() {
       {projects.length === 0 ? (
         <p className="mk-drawer__empty">Use the + button on any material to save it to a project. Each project keeps its own quantities, so you can buy a whole project in one go.</p>
       ) : (
-        <ul className="mk-boards">
+        <ul className="mk-projects">
           {projects.map((pr) => {
             const t = totals(pr.items);
             const covers = pr.items.slice(0, 4).map((l) => byId(l.id)).filter(Boolean) as Product[];
             return (
               <li key={pr.id}>
-                <button className="mk-board" onClick={() => openProject(pr.id)}>
+                <button className="mk-project-row" onClick={() => openProject(pr.id)}>
                   <span className={`mk-board__covers mk-board__covers--${Math.max(1, covers.length)}`}>
                     {covers.length ? covers.map((p) => <Thumb key={p.id} product={p} />) : <span className="mk-board__blank" />}
                   </span>
-                  <span className="mk-board__name">{pr.name}</span>
-                  <span className="mk-board__meta">
-                    {pr.items.length} material{pr.items.length === 1 ? "" : "s"}
-                    {t.total > 0 && ` · ${formatGBP(t.total)}`}
+                  <span className="mk-project-row__text">
+                    <span className="mk-board__name">{pr.name}</span>
+                    <span className="mk-board__meta">
+                      {pr.items.length} material{pr.items.length === 1 ? "" : "s"}
+                      {t.total > 0 && ` · ${formatGBP(t.total)}`}
+                    </span>
+                  </span>
+                  <span className="mk-project-row__chev" aria-hidden="true">
+                    ›
                   </span>
                 </button>
               </li>

@@ -72,6 +72,12 @@ export default function MaterialsLibrary() {
   const [mobileFilters, setMobileFilters] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   useScrollLock(mobileFilters);
+  useEffect(() => {
+    if (!mobileFilters) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileFilters(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileFilters]);
 
   useEffect(() => {
     const u = readUrl();
@@ -107,6 +113,7 @@ export default function MaterialsLibrary() {
 
   return (
     <div className="mk-page">
+      {mobileFilters && <div className="mk-sidebar__scrim" aria-hidden="true" onClick={() => setMobileFilters(false)} />}
       <aside className={`mk-sidebar${mobileFilters ? " is-open" : ""}`} aria-label="Filters">
         <div className="mk-sidebar__mobile-head">
           <h2>Filters</h2>

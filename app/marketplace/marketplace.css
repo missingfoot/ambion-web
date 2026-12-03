@@ -693,8 +693,10 @@
   flex-direction: column;
   width: min(900px, 100%);
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--white);
   border-radius: var(--radius);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
@@ -1585,9 +1587,11 @@
   .mk-modal {
     align-items: flex-end;
     padding: 10vh 0 0;
+    padding-top: 10dvh;
   }
   .mk-modal__dialog {
     max-height: 90vh;
+    max-height: 90dvh;
     border-radius: var(--radius) var(--radius) 0 0;
   }
   .mk-modal__head {
@@ -1661,7 +1665,6 @@
 
 /* ----- Consistent rounding for images and thumbnails ----- */
 .mk-stepper,
-.mk-modal__dialog,
 .mk-board__covers {
   overflow: hidden;
 }

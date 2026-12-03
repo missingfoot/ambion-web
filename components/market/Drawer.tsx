@@ -132,6 +132,7 @@ function ProjectDetail({ project: pr }: { project: Project }) {
   const [confirm, setConfirm] = useState(false);
   useEffect(() => setName(pr.name), [pr.name]);
   const lines = pr.items.filter((l) => byId(l.id));
+  const priced = lines.filter((l) => byId(l.id)?.pricePerKg != null);
 
   return (
     <>
@@ -151,17 +152,18 @@ function ProjectDetail({ project: pr }: { project: Project }) {
         </ul>
       )}
       <Summary lines={lines}>
-        <div className="mk-drawer__actions">
-          <button
-            className="mk-btn mk-btn--primary"
-            disabled={!lines.length}
-            onClick={() => {
-              addLinesToCart(lines);
-              setPanel("cart");
-            }}
-          >
-            Buy all · add to cart
-          </button>
+        <div className={`mk-drawer__actions${priced.length === 0 ? " mk-drawer__actions--single" : ""}`}>
+          {priced.length > 0 && (
+            <button
+              className="mk-btn mk-btn--primary"
+              onClick={() => {
+                addLinesToCart(priced);
+                setPanel("cart");
+              }}
+            >
+              {priced.length === lines.length ? "Buy all · add to cart" : "Add priced items to cart"}
+            </button>
+          )}
           <a className={`mk-btn mk-btn--beige${lines.length ? "" : " is-disabled"}`} href={lines.length ? procurementHref(`Procurement request: ${pr.name}`, lines) : undefined}>
             Request quote
           </a>

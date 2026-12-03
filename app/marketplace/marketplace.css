@@ -2188,3 +2188,15 @@
   width: 100%;
   margin-top: 12px;
 }
+.mk-drawer__actions--single {
+  grid-template-columns: 1fr;
+}
+.mk-drawer__actions .mk-btn {
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  line-height: 20px;
+}
+.mk-drawer__foot {
+  min-width: 0;
+}

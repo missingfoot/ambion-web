@@ -2038,3 +2038,80 @@ textarea {
     font-size: 16px !important;
   }
 }
+
+/* Case-study cards: one consistent card, PDF actions as standard buttons */
+.post {
+  text-align: left;
+}
+.post__media {
+  display: block;
+}
+.post__body {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px;
+}
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.post__tag {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  background: var(--beige);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+.post .post__date {
+  color: var(--subtle);
+  font-weight: 600;
+}
+.post h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  line-height: 28px;
+  color: var(--green-dark);
+}
+.post__excerpt {
+  -webkit-line-clamp: 3;
+}
+.post__actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 0 24px 24px;
+  font-family: var(--font-sans);
+}
+.post__actions .btn {
+  font-size: 15px;
+}
+
+/* Post search: same as the other fields */
+.filter-bar__search {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+}
+.filter-bar__search:focus-within {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+.filter-bar__search input {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+.filter-bar__search input::placeholder {
+  color: var(--subtle);
+}

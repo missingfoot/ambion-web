@@ -6,7 +6,7 @@ import { SearchIcon } from "@/components/Icons";
 import { POSTS, type PostType } from "@/lib/content";
 
 const FILTERS: ("All posts" | PostType)[] = ["All posts", "Case Studies", "White Papers", "Blog Posts"];
-const PAGE = 8; // 1 two-column feature + 7 cards = three full rows
+const PAGE = 9; // three full rows of three
 
 export default function PostList() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All posts");
@@ -22,7 +22,6 @@ export default function PostList() {
     );
   }, [filter, query]);
 
-  const [first, ...rest] = results.slice(0, shown);
 
   return (
     <>
@@ -65,15 +64,14 @@ export default function PostList() {
             <p className="posts__empty">No posts match your search.</p>
           ) : (
             <div className="posts__grid">
-              {first && <PostCard post={first} variant="feature" />}
-              {rest.map((p) => (
+              {results.slice(0, shown).map((p) => (
                 <PostCard key={p.slug} post={p} />
               ))}
             </div>
           )}
           <div className="posts__more">
             {shown < results.length && (
-              <button className="btn btn--primary btn--lg" onClick={() => setShown((n) => n + 6)}>
+              <button className="btn btn--primary btn--lg" onClick={() => setShown((n) => n + PAGE)}>
                 Load more
               </button>
             )}

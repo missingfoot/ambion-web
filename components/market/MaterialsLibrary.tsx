@@ -26,7 +26,7 @@ function readUrl(): { f: FilterState; product: string | null; view: "card" | "li
   f.maxPrice = sp.get("maxPrice") ?? "";
   f.minQty = sp.get("minQty") ?? "";
   f.maxQty = sp.get("maxQty") ?? "";
-  return { f, product: sp.get("product"), view: sp.get("view") === "list" ? "list" : "card" };
+  return { f, product: sp.get("product"), view: sp.get("view") === "card" ? "card" : "list" };
 }
 
 function writeUrl(f: FilterState, product: string | null, view: "card" | "list") {
@@ -34,7 +34,7 @@ function writeUrl(f: FilterState, product: string | null, view: "card" | "list")
   if (f.q) sp.set("q", f.q);
   for (const k of LIST_KEYS) f[k].forEach((v) => sp.append(PARAM[k], v));
   (["minPrice", "maxPrice", "minQty", "maxQty"] as const).forEach((k) => f[k] && sp.set(k, f[k]));
-  if (view === "list") sp.set("view", "list");
+  if (view === "card") sp.set("view", "card");
   if (product) sp.set("product", product);
   const qs = sp.toString();
   window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
@@ -66,7 +66,7 @@ function matches(p: Product, f: FilterState, skip?: (typeof LIST_KEYS)[number]) 
 
 export default function MaterialsLibrary() {
   const [f, setF] = useState<FilterState>(EMPTY);
-  const [view, setView] = useState<"card" | "list">("card");
+  const [view, setView] = useState<"card" | "list">("list");
   const [openId, setOpenId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [mobileFilters, setMobileFilters] = useState(false);
@@ -118,7 +118,7 @@ export default function MaterialsLibrary() {
           <Filters f={f} set={setF} counts={counts} />
         </div>
         <div className="mk-sidebar__foot">
-          <button className="mk-btn mk-btn--primary mk-btn--block" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })} disabled={chips.length === 0}>
+          <button className="mk-btn mk-btn--primary mk-btn--block mk-sidebar__clear" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })} disabled={chips.length === 0}>
             <SmallX /> Clear all filters
           </button>
           <button className="mk-btn mk-btn--beige mk-btn--block mk-sidebar__done" onClick={() => setMobileFilters(false)}>
@@ -152,6 +152,23 @@ export default function MaterialsLibrary() {
             </button>
           </div>
         </header>
+
+        {chips.length > 0 && (
+          <div className="mk-applied" aria-label="Applied filters">
+            <ul className="mk-chips">
+              {chips.map((c) => (
+                <li key={c.key}>
+                  <button className="mk-chip" onClick={() => setF(c.clear(f))} aria-label={`Remove filter ${c.label}`}>
+                    {c.label} <SmallX />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button className="mk-link" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })}>
+              Clear all
+            </button>
+          </div>
+        )}
 
         {results.length === 0 ? (
           <div className="mk-empty">

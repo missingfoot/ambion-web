@@ -20,12 +20,12 @@ export default function ProductCard({
   const enquire = p.pricePerKg == null;
 
   const cta = enquire ? (
-    <button className="mk-btn mk-btn--beige mk-card__cta" onClick={() => onOpen(p)}>
+    <button className="mk-btn mk-btn--beige mk-actions__cta" onClick={() => onOpen(p)}>
       Contact vendor
     </button>
   ) : (
     <button
-      className="mk-btn mk-btn--beige mk-card__cta"
+      className="mk-btn mk-btn--beige mk-actions__cta"
       onClick={() => {
         addToCart(p.id, p.minOrderKg);
         setPanel("cart");
@@ -48,15 +48,23 @@ export default function ProductCard({
     </dl>
   );
 
-  const wish = (cls: string, size?: number) => (
+  const wish = (cls: string) => (
     <button
       className={`${cls}${wished ? " is-on" : ""}`}
       aria-pressed={wished}
       aria-label={wished ? `Remove ${p.name} from wish list` : `Add ${p.name} to wish list`}
       onClick={() => toggleWishlist(p.id)}
     >
-      <Heart size={size} filled={wished} />
+      <Heart filled={wished} />
     </button>
+  );
+
+  const actions = (
+    <div className="mk-actions">
+      {cta}
+      {wish("mk-icon-btn")}
+      <ProjectPicker product={p} />
+    </div>
   );
 
   if (view === "list") {
@@ -72,11 +80,7 @@ export default function ProductCard({
           <p className="mk-row__vendor">{p.vendor}</p>
         </div>
         {meta}
-        <div className="mk-row__actions">
-          {wish("mk-icon-btn")}
-          <ProjectPicker product={p} />
-          {cta}
-        </div>
+        {actions}
       </article>
     );
   }
@@ -86,16 +90,12 @@ export default function ProductCard({
       <button className="mk-card__img" onClick={() => onOpen(p)} aria-label={`View ${p.name}`}>
         <Thumb product={p} />
       </button>
-      <div className="mk-card__fabs">
-        {wish("mk-card__fab", 20)}
-        <ProjectPicker product={p} variant="overlay" />
-      </div>
       <div className="mk-card__body">
         <h3 className="mk-card__name">
           <button onClick={() => onOpen(p)}>{p.name}</button>
         </h3>
         {meta}
-        {cta}
+        {actions}
       </div>
     </article>
   );

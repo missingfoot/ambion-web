@@ -1,7 +1,12 @@
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
-import { CATEGORIES, CERTIFICATES, MATERIALS, VENDORS } from "@/lib/marketplace";
+import { CATEGORIES, CERTIFICATES, MATERIALS, PRODUCTS, VENDORS } from "@/lib/marketplace";
+import RangeSlider from "./RangeSlider";
+
+const MAX_PRICE = Math.ceil(Math.max(...PRODUCTS.map((p) => p.pricePerKg ?? 0)));
+const PRICE_STOPS = Array.from({ length: MAX_PRICE * 2 + 1 }, (_, i) => i / 2);
+const QTY_STOPS = [0, 50, 100, 150, 200, 250, 500, 750, 1000, 1500, 2000, 2500, 5000, 7500, 10000, 15000, 20000];
 import { Caret, Check, SmallX } from "./icons";
 
 /* eslint-disable @next/next/no-img-element */
@@ -117,8 +122,8 @@ function SearchableList({
   const [q, setQ] = useState("");
   const [all, setAll] = useState(false);
   const filtered = options.filter((o) => o.toLowerCase().includes(q.toLowerCase()));
-  // Selected and in-stock options float to the top.
-  const sorted = [...filtered].sort((a, b) => Number(selected.includes(b)) - Number(selected.includes(a)) || (counts[b] ?? 0) - (counts[a] ?? 0));
+  // Fixed order (no re-sorting on select) so the list never jumps under your finger.
+  const sorted = filtered;
   const shown = all || q ? sorted : sorted.slice(0, initial);
   return (
     <>
@@ -176,28 +181,6 @@ export default function Filters({
         </CheckItem>
       </section>
 
-      {chips.length > 0 && (
-        <Group title="Applied Filters">
-          <ul className="mk-chips">
-            {chips.map((c) => (
-              <li key={c.key}>
-                <button
-                  className="mk-chip"
-                  onClick={() => {
-                    const next = c.clear(f);
-                    if (c.key === "q") setDraft("");
-                    set(next);
-                  }}
-                  aria-label={`Remove filter ${c.label}`}
-                >
-                  {c.label} <SmallX />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </Group>
-      )}
-
       <Group title="Category" count={f.categories.length} onClear={() => set({ ...f, categories: [] })}>
         <div className="mk-list">
           {CATEGORIES.map((c) => (
@@ -209,25 +192,28 @@ export default function Filters({
       </Group>
 
       <Group title="Price" count={Number(!!f.minPrice) + Number(!!f.maxPrice)} onClear={() => set({ ...f, minPrice: "", maxPrice: "" })}>
-        <div className="mk-range">
-          <label className="mk-affix">
-            <span>£</span>
-            <input inputMode="decimal" placeholder="Min price" value={f.minPrice} onChange={(e) => set({ ...f, minPrice: e.target.value.replace(/[^\d.]/g, "") })} aria-label="Minimum price per kg" />
-            <span>/kg</span>
-          </label>
-          <label className="mk-affix">
-            <span>£</span>
-            <input inputMode="decimal" placeholder="Max price" value={f.maxPrice} onChange={(e) => set({ ...f, maxPrice: e.target.value.replace(/[^\d.]/g, "") })} aria-label="Maximum price per kg" />
-            <span>/kg</span>
-          </label>
-        </div>
+        <RangeSlider
+          stops={PRICE_STOPS}
+          lo={f.minPrice}
+          hi={f.maxPrice}
+          onChange={(lo, hi) => set({ ...f, minPrice: lo, maxPrice: hi })}
+          format={(n) => `£${n % 1 ? n.toFixed(2) : n}`}
+          prefix="£"
+          suffix="/kg"
+          label="price per kg"
+        />
       </Group>
 
       <Group title="Quantity" count={Number(!!f.minQty) + Number(!!f.maxQty)} onClear={() => set({ ...f, minQty: "", maxQty: "" })}>
-        <div className="mk-range mk-range--row">
-          <input className="mk-input" inputMode="numeric" placeholder="Min quantity" value={f.minQty} onChange={(e) => set({ ...f, minQty: e.target.value.replace(/\D/g, "") })} aria-label="Minimum quantity in kg" />
-          <input className="mk-input" inputMode="numeric" placeholder="Max quantity" value={f.maxQty} onChange={(e) => set({ ...f, maxQty: e.target.value.replace(/\D/g, "") })} aria-label="Maximum quantity in kg" />
-        </div>
+        <RangeSlider
+          stops={QTY_STOPS}
+          lo={f.minQty}
+          hi={f.maxQty}
+          onChange={(lo, hi) => set({ ...f, minQty: lo, maxQty: hi })}
+          format={(n) => `${n.toLocaleString("en-GB")} kg`}
+          suffix="kg"
+          label="quantity in kg"
+        />
       </Group>
 
       <Group title="Certificates" count={f.certificates.length} onClear={() => set({ ...f, certificates: [] })}>

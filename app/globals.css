@@ -2029,3 +2029,12 @@ textarea {
     transition: none !important;
   }
 }
+
+/* iOS zooms into any field under 16px: keep every input at 16px on touch screens */
+@media (max-width: 1080px), (hover: none) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

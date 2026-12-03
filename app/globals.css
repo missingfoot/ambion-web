@@ -2454,3 +2454,63 @@ textarea {
 .video__cover:focus-visible .video__play {
   background: var(--white);
 }
+
+/* Video cover v2: the film's own opening frame; play control sits bottom-left so the wordmark stays clear */
+.video {
+  aspect-ratio: 16 / 9;
+}
+.video__cover::after {
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+.video__bar {
+  position: absolute;
+  z-index: 1;
+  inset: auto 16px 16px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.video__bar .video__play {
+  position: static;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--green);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+.video__bar .video__play svg {
+  margin-left: 3px;
+}
+.video__cover:hover .video__bar .video__play,
+.video__cover:focus-visible .video__bar .video__play {
+  transform: scale(1.08);
+  background: var(--white);
+}
+.video__bar .video__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+@media (max-width: 480px) {
+  .video__bar {
+    inset: auto 12px 12px 12px;
+    gap: 10px;
+  }
+  .video__bar .video__play {
+    width: 44px;
+    height: 44px;
+  }
+  .video__bar .video__title {
+    font-size: 15px;
+    line-height: 20px;
+  }
+}

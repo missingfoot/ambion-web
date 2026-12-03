@@ -42,12 +42,12 @@ export default function VideoPlayer({ title, poster, duration, src, vimeoId }: P
       <button className="video__cover" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}${duration ? ` (${duration})` : ""}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={poster} alt="" loading="lazy" />
-        <span className="video__play" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24">
-            <path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" />
-          </svg>
-        </span>
-        <span className="video__meta" aria-hidden="true">
+        <span className="video__bar" aria-hidden="true">
+          <span className="video__play">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor" />
+            </svg>
+          </span>
           <span className="video__title">{title}</span>
           {duration && <span className="video__duration">{duration}</span>}
         </span>

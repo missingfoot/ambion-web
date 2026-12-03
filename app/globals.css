@@ -2122,17 +2122,11 @@ textarea {
     text-decoration: none;
   }
   .dropdown {
-    margin: 0 0 16px 2px;
+    margin: 0 0 12px;
     padding: 0 0 0 16px;
     background: none;
-    border-left: 2px solid currentColor;
+    border: 0;
     border-radius: 0;
-  }
-  .site-header--light .dropdown {
-    border-left-color: rgba(4, 85, 68, 0.25);
-  }
-  .site-header--dark .dropdown {
-    border-left-color: rgba(255, 255, 255, 0.25);
   }
   .dropdown a {
     padding: 10px 0;

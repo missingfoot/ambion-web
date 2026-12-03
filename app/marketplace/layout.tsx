@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import MarketNav from "@/components/market/MarketNav";
 import Drawer from "@/components/market/Drawer";
+import ProductModalHost from "@/components/market/ProductModalHost";
 import { MarketProvider } from "@/components/market/store";
 import "./marketplace.css";
 
@@ -17,6 +18,7 @@ export default function MarketplaceLayout({ children }: { children: React.ReactN
         <MarketNav />
         <main id="main">{children}</main>
         <Drawer />
+        <ProductModalHost />
       </div>
     </MarketProvider>
   );

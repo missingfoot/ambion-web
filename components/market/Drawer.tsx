@@ -33,12 +33,25 @@ function procurementHref(title: string, lines: Line[]) {
   )}`;
 }
 
+function OpenLink({ p, children, className }: { p: Product; children: React.ReactNode; className?: string }) {
+  const { openProduct } = useMarket();
+  return (
+    <button className={`mk-open ${className ?? ""}`} onClick={() => openProduct(p.id)} aria-label={className ? `View ${p.name}` : undefined}>
+      {children}
+    </button>
+  );
+}
+
 function LineItem({ p, qty, onQty, onRemove }: { p: Product; qty: number; onQty: (n: number) => void; onRemove: () => void }) {
   return (
     <li className="mk-line">
-      <Thumb product={p} className="mk-line__img" />
+      <OpenLink p={p} className="mk-open--img">
+        <Thumb product={p} className="mk-line__img" />
+      </OpenLink>
       <div className="mk-line__body">
-        <p className="mk-drawer__name">{p.name}</p>
+        <p className="mk-drawer__name">
+          <OpenLink p={p}>{p.name}</OpenLink>
+        </p>
         <p className="mk-drawer__meta">
           {formatPrice(p.pricePerKg)} · {p.vendor}
         </p>
@@ -234,9 +247,13 @@ export default function Drawer() {
               <ul className="mk-drawer__list">
                 {wished.map((p) => (
                   <li key={p.id} className="mk-line">
-                    <Thumb product={p} className="mk-line__img" />
+                    <OpenLink p={p} className="mk-open--img">
+                      <Thumb product={p} className="mk-line__img" />
+                    </OpenLink>
                     <div className="mk-line__body">
-                      <p className="mk-drawer__name">{p.name}</p>
+                      <p className="mk-drawer__name">
+                        <OpenLink p={p}>{p.name}</OpenLink>
+                      </p>
                       <p className="mk-drawer__meta">
                         {formatPrice(p.pricePerKg)} · {p.vendor}
                       </p>

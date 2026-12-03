@@ -19,6 +19,9 @@ type Store = {
   panel: Panel;
   /** Project open in the Projects panel (null = list of projects). */
   activeProject: string | null;
+  /** Product open in the detail modal. */
+  product: string | null;
+  openProduct: (id: string | null) => void;
   setPanel: (p: Panel) => void;
   openProject: (id: string | null) => void;
   toggleWishlist: (id: string) => void;
@@ -53,6 +56,7 @@ export function MarketProvider({ children }: { children: ReactNode }) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [panel, setPanelState] = useState<Panel>(null);
   const [activeProject, setActiveProject] = useState<string | null>(null);
+  const [product, openProduct] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -125,10 +129,10 @@ export function MarketProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
-      wishlist, cart, projects, panel, activeProject, setPanel, openProject, toggleWishlist, addToCart, addLinesToCart, setCartQty,
+      wishlist, cart, projects, panel, activeProject, product, openProduct, setPanel, openProject, toggleWishlist, addToCart, addLinesToCart, setCartQty,
       removeFromCart, clearCart, createProject, renameProject, deleteProject, toggleInProject, setProjectQty, removeFromProject, projectsWith,
     }),
-    [wishlist, cart, projects, panel, activeProject, setPanel, openProject, toggleWishlist, addToCart, addLinesToCart, setCartQty,
+    [wishlist, cart, projects, panel, activeProject, product, setPanel, openProject, toggleWishlist, addToCart, addLinesToCart, setCartQty,
       removeFromCart, clearCart, createProject, renameProject, deleteProject, toggleInProject, setProjectQty, removeFromProject, projectsWith],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PRODUCTS, type Product } from "@/lib/marketplace";
 import Filters, { chipsFor, EMPTY, type FilterState } from "./Filters";
 import ProductCard from "./ProductCard";
-import ProductModal from "./ProductModal";
+import { useMarket } from "./store";
 import { Close, FilterIcon, GridIcon, ListIcon, SmallX } from "./icons";
 import useScrollLock from "./useScrollLock";
 
@@ -67,7 +67,7 @@ function matches(p: Product, f: FilterState, skip?: (typeof LIST_KEYS)[number]) 
 export default function MaterialsLibrary() {
   const [f, setF] = useState<FilterState>(EMPTY);
   const [view, setView] = useState<"card" | "list">("list");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const { product: openId, openProduct: setOpenId } = useMarket();
   const [ready, setReady] = useState(false);
   const [mobileFilters, setMobileFilters] = useState(false);
   const [limit, setLimit] = useState(PAGE);
@@ -107,9 +107,7 @@ export default function MaterialsLibrary() {
   }, [f]);
 
   const chips = chipsFor(f);
-  const open = PRODUCTS.find((p) => p.id === openId) ?? null;
-  const onOpen = useCallback((p: Product) => setOpenId(p.id), []);
-  const onClose = useCallback(() => setOpenId(null), []);
+  const onOpen = useCallback((p: Product) => setOpenId(p.id), [setOpenId]);
 
   return (
     <div className="mk-page">
@@ -207,7 +205,6 @@ export default function MaterialsLibrary() {
         )}
       </section>
 
-      {open && <ProductModal product={open} onClose={onClose} />}
     </div>
   );
 }

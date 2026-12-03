@@ -2115,3 +2115,43 @@ textarea {
 .filter-bar__search input::placeholder {
   color: var(--subtle);
 }
+
+/* Mobile menu: Products & Services sub-list reads as part of the menu */
+@media (max-width: 1080px) {
+  .site-nav__link:hover {
+    text-decoration: none;
+  }
+  .dropdown {
+    margin: 0 0 16px 2px;
+    padding: 0 0 0 16px;
+    background: none;
+    border-left: 2px solid currentColor;
+    border-radius: 0;
+  }
+  .site-header--light .dropdown {
+    border-left-color: rgba(4, 85, 68, 0.25);
+  }
+  .site-header--dark .dropdown {
+    border-left-color: rgba(255, 255, 255, 0.25);
+  }
+  .dropdown a {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: inherit;
+    opacity: 0.85;
+  }
+  .site-header--light .dropdown a {
+    color: var(--green);
+  }
+  .site-header--dark .dropdown a {
+    color: var(--white);
+  }
+  .dropdown a:hover,
+  .dropdown a:active {
+    background: none;
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}

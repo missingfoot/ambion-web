@@ -6,7 +6,7 @@ import CountUp from "@/components/CountUp";
 import Carousel from "@/components/Carousel";
 import PostCard from "@/components/PostCard";
 import VideoPlayer from "@/components/VideoPlayer";
-import { PlayCircle, SearchIcon } from "@/components/Icons";
+import { ArrowForward, PlayCircle, SearchIcon } from "@/components/Icons";
 import {
   AUDIENCES,
   BENEFITS,
@@ -38,7 +38,7 @@ export default function Home() {
               <p className="hero__lead">Play your part in reducing environmental impact and report on your progress. Be the change.</p>
               <div className="hero__buttons">
                 <a className="btn btn--primary btn--lg" href={MARKETPLACE_URL}>
-                  Browse materials
+                  Browse materials <ArrowForward />
                 </a>
                 <a className="btn btn--primary btn--lg" href="#video">
                   <PlayCircle /> Why AMBIO-N

@@ -2266,3 +2266,43 @@
   outline: 2px solid var(--green);
   outline-offset: -2px;
 }
+
+/* Applied filter chips on mobile: compact and wrapping, so every filter is visible */
+@media (max-width: 1080px) {
+  .mk-applied {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .mk-applied .mk-chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 6px;
+  }
+  .mk-applied .mk-chips li {
+    flex: none;
+    max-width: 100%;
+  }
+  .mk-applied .mk-chip {
+    height: 30px;
+    max-width: 100%;
+    gap: 6px;
+    padding: 0 8px 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .mk-applied .mk-chip svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+  .mk-applied .mk-link {
+    font-size: 13px;
+    line-height: 30px;
+  }
+}
+.mk-chip__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

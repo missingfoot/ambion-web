@@ -166,7 +166,7 @@ export default function MaterialsLibrary() {
               {chips.map((c) => (
                 <li key={c.key}>
                   <button className="mk-chip" onClick={() => setF(c.clear(f))} aria-label={`Remove filter ${c.label}`}>
-                    {c.label} <SmallX />
+                    <span className="mk-chip__label">{c.label}</span> <SmallX />
                   </button>
                 </li>
               ))}

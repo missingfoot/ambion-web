@@ -129,17 +129,28 @@ export default function ProductModal({ product: p, onClose }: { product: Product
                   </label>
                 )}
               </div>
-              <div className="mk-buy__est" aria-live="polite">
-                <div>
-                  <p className="mk-label">Estimated price</p>
-                  {price != null && (
+              {price != null ? (
+                <div className="mk-buy__est" aria-live="polite">
+                  <div>
+                    <p className="mk-label">Estimated price</p>
                     <span>
                       {qty.toLocaleString("en-GB")} kg × {formatGBP(price)}/kg
                     </span>
-                  )}
+                  </div>
+                  <strong>{formatGBP(qty * price)}</strong>
                 </div>
-                <strong>{price != null ? formatGBP(qty * price) : "On enquiry"}</strong>
-              </div>
+              ) : (
+                <div className="mk-info" role="note">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" />
+                    <path d="M12 11v6M12 7.5v.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                  <p>
+                    Price on enquiry. {p.vendor} prices this material per order, depending on quantity and lot. Add it to your cart or enquire
+                    by email and we’ll come back with a quote.
+                  </p>
+                </div>
+              )}
               <p className="mk-buy__note">
                 {underMin
                   ? `Budget is under the minimum order (${formatGBP(p.minOrderKg * price!)} for ${p.minOrderKg} kg).`

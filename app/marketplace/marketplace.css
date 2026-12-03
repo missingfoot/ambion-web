@@ -2200,3 +2200,13 @@
 .mk-drawer__foot {
   min-width: 0;
 }
+@media (max-width: 1080px) {
+  .mk-sidebar__foot {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 1081px) {
+  .mk-sidebar__foot--empty {
+    display: none;
+  }
+}

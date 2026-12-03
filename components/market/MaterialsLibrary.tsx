@@ -124,10 +124,12 @@ export default function MaterialsLibrary() {
         <div className="mk-sidebar__scroll">
           <Filters f={f} set={setF} counts={counts} />
         </div>
-        <div className="mk-sidebar__foot">
-          <button className="mk-btn mk-btn--primary mk-btn--block mk-sidebar__clear" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })} disabled={chips.length === 0}>
+        <div className={`mk-sidebar__foot${chips.length ? "" : " mk-sidebar__foot--empty"}`}>
+          {chips.length > 0 && (
+            <button className="mk-btn mk-btn--primary mk-btn--block mk-sidebar__clear" onClick={() => setF({ ...EMPTY, inDesc: f.inDesc })}>
             <SmallX /> Clear all filters
           </button>
+          )}
           <button className="mk-btn mk-btn--beige mk-btn--block mk-sidebar__done" onClick={() => setMobileFilters(false)}>
             Show {results.length} {results.length === 1 ? "material" : "materials"}
           </button>

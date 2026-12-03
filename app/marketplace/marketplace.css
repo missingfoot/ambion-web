@@ -2162,3 +2162,12 @@
     flex: none;
   }
 }
+
+/* Tighter material names */
+.mk-card__name,
+.mk-row__name {
+  line-height: 20px;
+}
+.mk-card__name {
+  min-height: 40px;
+}
